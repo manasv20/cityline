@@ -92,11 +92,11 @@ Local models only (Gemma 3 12B through Ollama, January 1, 2027):
 
 | Set | Correct |
 |---|---|
-| Typed text, practice, addresses, questions, abuse and languages (tuned on; without Bengali) | 73/76 |
-| Typed text, held-out (expectations updated for the New York change) | 22/25 |
-| Spoken, computer voices, Whisper (tuned on) | 15/17 |
+| Typed text, practice, addresses, questions, abuse and languages (tuned on; without Bengali) | 76/76 |
+| Typed text, held-out (expectations updated for the New York change) | 24/25 (22/25 before fixes that also covered two of these calls) |
+| Spoken, computer voices, Whisper (tuned on) | 17/17 |
 
-No emergency was missed. The spoken set scored 13/17 before two fixes made after seeing its failures. Median reply in the spoken run was 7.5 s. The two spoken failures are reports where speech-to-text lost the house number or borough (Chinese, Hindi). Run it with `uv run python -m cityline.local_speech_eval`.
+No emergency was missed. The spoken set scored 13/17 before fixes made after seeing its failures. Median reply in the spoken run was 7.5 s. These sets are small, and the fixes were written for their failures, so the full marks show no known failures, not accuracy on new callers. Run it with `uv run python -m cityline.local_speech_eval`.
 
 **Spoken addresses are weaker.** Over synthetic speech, clean or with party noise and fireworks, 3 of 5 New York address calls passed before a final spelling fix. "350 Fifth Avenue" is heard as "355th Avenue"; the agent then asks for the number and street separately. No real human voices have been tested.
 
@@ -113,6 +113,7 @@ uv run python -m cityline.noise_test --approve-cost    # noisy speech (macOS, De
 - Reports reach no one. This must not replace city staff.
 - Transcript text is deleted after `CITYLINE_KEEP_DAYS` (30), when the next turn is saved. Reports and call records are kept.
 - No login, no shared database, and cloud records are lost when the agent restarts.
+- On one Mac with Gemma 3 12B, replies queue: about four callers at once is the limit. In a load test, some of six or more simultaneous replies took longer than the agent's 25-second cutoff.
 - The phone number is English only. Outbound AI calls need the called person's consent.
 - Optional Langfuse tracing sends caller words to Langfuse, with phone numbers masked.
 

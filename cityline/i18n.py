@@ -38,7 +38,7 @@ NOT_COVERED = r"abogado|el tiempo|llover|律师|天气|下雨|адвокат|п�
 FINE = r"multa|罚款|штраф|जुर्माना|জরিমানা"
 
 BOROUGHS = {
-    "Manhattan": "曼哈顿|曼哈頓|Манхэттен[е]?|मैनहट्टन|ম্যানহাটন",
+    "Manhattan": "曼哈顿|曼哈頓|Манхэттен[е]?|मैनहट्टन|मैनहेतन|मैनहैटन|ম্যানহাটন",
     "Brooklyn": "布鲁克林|Бруклин[е]?|ब्रुकलिन|ব্রুকলিন",
     "Queens": "皇后区|Куинс[е]?|क्वींस|कुईन्स|কুইন্স",
     "Bronx": "布朗克斯|Бронкс[е]?|ब्रोंक्स|ব্রঙ্কস",
@@ -54,6 +54,8 @@ def tr(lang, text, **values):
 
 def english_boroughs(text):
     """The address lookup and the borough check read English names."""
+    # In Chinese speech, Whisper writes the house number 1 as "E" or "一". "East" is written out, so it is left alone.
+    text = re.sub(r"(?<=[\u4e00-\u9fff])[E一]\s*(?=[A-Z][a-z])", " 1 ", text)
     for name, others in BOROUGHS.items():
         text = re.sub(others, f" {name} ", text)
     return " ".join(text.split())

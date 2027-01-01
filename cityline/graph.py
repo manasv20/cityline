@@ -120,6 +120,10 @@ class State(TypedDict, total=False):
     location: str | None  # that description, unverified
 
 
+FIRST_ONE = re.compile(r"^one\b", re.IGNORECASE)  # "One Centre Street". Only "one": Ten Eyck Street is a street name
+BOROUGH_FILLER = re.compile(r"\b(it'?s|that'?s|i'?m|in|the|please|en|el)\b|[ ,.!。]", re.IGNORECASE)  # "in the Bronx, please"
+
+
 def next_question(state):
     """Return (question, confirming) for whatever the report still needs."""
     lang = state.get("lang", "en")
@@ -222,7 +226,7 @@ class Agent:
         if state.get("turns", 0) > MAX_TURNS:
             return {"route": "handoff", "reason": "call too long"}
         # The answer to "which borough?" needs no model, which can take a bare "Manhattan" for a question.
-        if state.get("pending_address") and nyc.BOROUGHS.search(text) and not nyc.BOROUGHS.sub("", text).strip(" ,.!。"):
+        if state.get("pending_address") and nyc.BOROUGHS.search(text) and not BOROUGH_FILLER.sub("", nyc.BOROUGHS.sub("", text)):
             return self.route(state, Turn(intent="report", kind=None, address=None, phone=None, topic=None, danger=False))
 
         started = time.perf_counter()
@@ -281,6 +285,8 @@ class Agent:
                 new["kind"] = turn.kind
                 new["description"] = records.redact(state["text"])
         heard_address = turn.address if turn.address and nyc.BOROUGHS.sub("", turn.address).strip(" ,.") else None  # "Manhattan" alone
+        if heard_address:
+            heard_address = FIRST_ONE.sub("1", heard_address)
         needs_place = not state.get("address_id")
         if state.get("landmark_wanted") and not (heard_address and HOUSE_NUMBER.match(heard_address)):
             if turn.intent in ("bye", "no") and not DONT_KNOW.search(state["text"]):

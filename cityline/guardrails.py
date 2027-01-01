@@ -21,7 +21,7 @@ DANGER_WORDS = re.compile(
 # A question about a fine may only be answered by an entry about fines.
 FINE_WORDS = re.compile(r"\b(fine|fines|fined|penalty|penalties)\b|" + i18n.FINE, re.IGNORECASE)
 # Subjects with no approved answer. A model tends to reply with the nearest one, which would mislead.
-NOT_COVERED = re.compile(r"\b(lawyer|weather|rain)\b|" + i18n.NOT_COVERED, re.IGNORECASE)
+NOT_COVERED = re.compile(r"\b(lawyer|weather|rain|quiet hours)\b|" + i18n.NOT_COVERED, re.IGNORECASE)
 
 
 # Small talk is the one thing the model words itself. A reply that could pass for a fact or a promise is dropped.
@@ -38,6 +38,8 @@ def safe_chat(reply, lang):
     """The model's small talk if it is short, in the caller's language and claims nothing. Otherwise None."""
     reply = " ".join((reply or "").split())
     if not reply or len(reply) > MAX_CHAT_CHARS or CLAIMS.search(reply) or not re.search(SCRIPTS.get(lang, r"(?!)"), reply, re.IGNORECASE):
+        return None
+    if lang == "en" and re.search("[¡¿ñ]", reply):  # Spanish passes the alphabet check above
         return None
     return reply
 

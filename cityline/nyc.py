@@ -30,6 +30,13 @@ def _search(text):
         return [feature["properties"] for feature in json.load(response)["features"]]
 
 
+def _places(search, text):
+    try:
+        return search(text)
+    except (ValueError, KeyError, TypeError) as error:  # a reply that isn't the list we expect is an outage too
+        raise OSError(f"address service sent an unreadable reply: {error!r}") from error
+
+
 def find_address(conn, spoken, said="", search=_search):
     """Return (address row, exact), (None, False) if not found, or (NEED_BOROUGH, False).
 
@@ -43,15 +50,15 @@ def find_address(conn, spoken, said="", search=_search):
     number, _, name = address.partition(" ")
     name = _plain(name)
     best, best_score = None, 0
-    for place in search(f"{number} {name}, {borough}"):
-        if place.get("housenumber", "").replace("-", "").lower() != number.replace("-", "").lower() or place.get("borough") != borough:
+    for place in _places(search, f"{number} {name}, {borough}"):
+        if (place.get("housenumber") or "").replace("-", "").lower() != number.replace("-", "").lower() or place.get("borough") != borough:
             continue
-        found = _plain(place.get("street", ""))
+        found = _plain(place.get("street") or "")
         # Numbered streets must have the same number and the same kind: 5 Avenue is not 5 Street.
         if re.findall(r"\d+", name) != re.findall(r"\d+", found):
             continue
         score = max(difflib.SequenceMatcher(None, name, other).ratio() for other in (found, found.rsplit(" ", 1)[0]))
-        if "CENTRE" in place.get("street", ""):
+        if "CENTRE" in (place.get("street") or ""):
             score += 0.001  # "Center" and "Centre" sound the same; prefer the well-known spelling
         if score > best_score:
             best, best_score = place, score

@@ -1,3 +1,5 @@
+import pytest
+
 from cityline import db, nyc
 
 PLACES = [
@@ -29,3 +31,12 @@ def test_speech_to_text_spellings_still_match(tmp_path):
     conn = db.connect(tmp_path / "s.db")
     for spoken in ["37 12 75th Street, Queens", "3712 75th Street, Queens", "1 Center Street, Manhattan"]:
         assert nyc.find_address(conn, spoken, search=lambda text: places)[0] is not None
+
+
+@pytest.mark.parametrize("error", [ValueError("not JSON"), KeyError("features"), TypeError("not a list")])
+def test_an_unreadable_reply_from_the_address_service_counts_as_an_outage(error):
+    def search(text):
+        raise error
+
+    with pytest.raises(OSError):
+        nyc.find_address(None, "1 Centre Street, Manhattan", search=search)

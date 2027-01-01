@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from cityline import db, graph, nyc, understand
+from cityline import db, graph, i18n, nyc, understand
 from cityline.guardrails import safe_chat
 from cityline.understand import Turn, UnderstandError
 
@@ -266,3 +266,54 @@ def test_a_bare_borough_answers_which_borough_without_the_model(tmp_path):
     assert agent.take_turn("call-1", "fireworks at 350 Fifth Avenue")["reply"] == graph.ASK_BOROUGH
     assert agent.take_turn("call-1", "Manhattan.")["confirming"]
     agent.close()
+
+
+def test_spanish_small_talk_is_not_said_to_an_english_caller():
+    assert safe_chat("¡Qué divertido!", "en") is None
+    assert safe_chat("¡Qué divertido!", "es")
+
+
+def test_a_house_number_said_as_a_word_is_looked_up_as_a_digit(tmp_path):
+    asked = []
+
+    def find(conn, spoken, said):
+        asked.append(spoken)
+        return None, False
+
+    agent = graph.Agent(tmp_path / "test.db", understand=lambda text, said: turn(kind="noise", address="One Centre Street"), find_address=find)
+    agent.take_turn("call-1", "noise at one Centre Street")
+    assert asked == ["1 Centre Street"]
+    agent.close()
+
+
+def test_chinese_house_number_one_is_restored_without_touching_east():
+    assert i18n.english_boroughs("曼哈頓E Center Street") == "Manhattan 1 Center Street"
+    assert i18n.english_boroughs("曼哈頓一Broadway") == "Manhattan 1 Broadway"
+    assert i18n.english_boroughs("曼哈頓East Broadway") == "Manhattan East Broadway"
+
+
+def test_babble_the_model_calls_small_talk_counts_as_unclear(monkeypatch):
+    monkeypatch.setattr(understand, "_ask_ollama", lambda model, prompt: turn("chat", reply="Ha!").model_dump())
+    monkeypatch.setattr(understand, "_ask_plain", lambda instructions, text, model: "Noise" if "blorp" in text else "speech")
+    monkeypatch.delenv("CITYLINE_TRANSLATE_MODEL", raising=False)
+    assert understand.understand("zzz blorp", "", "local:1b").intent == "unclear"
+    assert understand.understand("nice voice", "", "local:1b").intent == "chat"
+
+
+def test_a_caller_ringing_back_is_read_without_the_preamble(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(understand, "_ask_ollama", lambda model, prompt: prompts.append(prompt) or turn().model_dump())
+    understand.understand("we got cut off, did my report go through? fireworks at 22 cedar lane", "", "local:1b")
+    understand.understand("did my report go through?", "", "local:1b")
+    assert '"fireworks at 22 cedar lane"' in prompts[0]
+    assert "did my report go through" in prompts[1]  # nothing else was said, so it stays a question
+
+
+@pytest.mark.parametrize("answer", ["The Bronx.", "in Brooklyn", "Queens, please", "It's in Manhattan", "En el Bronx"])
+def test_a_borough_with_small_words_around_it_is_still_just_a_borough(answer):
+    assert not graph.BOROUGH_FILLER.sub("", nyc.BOROUGHS.sub("", answer))
+
+
+def test_only_a_leading_one_becomes_a_house_number():
+    assert graph.FIRST_ONE.sub("1", "One Centre Street") == "1 Centre Street"
+    assert graph.FIRST_ONE.sub("1", "Ten Eyck Street") == "Ten Eyck Street"

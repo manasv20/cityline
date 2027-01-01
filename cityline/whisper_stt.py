@@ -12,6 +12,7 @@ MODEL = "mlx-community/whisper-large-v3-turbo"
 RATE = 16000
 QUIET = 0.005  # Whisper makes up words from silence, so audio this faint is not transcribed
 HINT = "Manhattan, Brooklyn, Queens, Bronx, Staten Island."  # no street or number, so it can't invent an address
+HINTS = {"hi": "मैनहट्टन, ब्रुकलिन, क्वीन्स, ब्रॉन्क्स, स्टेटन आइलैंड।"}  # Hindi garbles borough names given in English
 worker = ThreadPoolExecutor(max_workers=1)  # the model must be loaded and used on one thread
 
 
@@ -26,7 +27,7 @@ def transcribe(audio, lang):
     """Words in `audio` (16 kHz mono floats), or "" for silence."""
     if not len(audio) or float(np.sqrt(np.mean(audio**2))) < QUIET:
         return ""
-    result = _model().generate(audio, language=lang, initial_prompt=HINT, condition_on_previous_text=False, temperature=0.0)
+    result = _model().generate(audio, language=lang, initial_prompt=HINTS.get(lang, HINT), condition_on_previous_text=False, temperature=0.0)
     return result.text.strip()
 
 
