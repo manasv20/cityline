@@ -26,6 +26,7 @@ services:
 
   web:
     <<: *app
+    command: ["python", "-m", "cityline.web"]
     environment:
       <<: *env
       LIVEKIT_URL: ws://livekit:7880

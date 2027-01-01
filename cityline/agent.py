@@ -130,7 +130,8 @@ async def entrypoint(ctx: JobContext):
             session.interrupt()
             call.background(call.turn(packet.data.decode(errors="replace")[:300]))
 
-    await session.start(agent=Listener(call), room=ctx.room, room_options=room_io.RoomOptions(text_input=False))
+    await session.start(agent=Listener(call), room=ctx.room, room_options=room_io.RoomOptions(text_input=False),
+                        record=False)  # keep LiveKit from storing audio and transcripts, which the phone mask never sees
     await ctx.wait_for_participant()
     await call.publish({"reply": DIAL_GREETING})
     session.say(DIAL_GREETING)
