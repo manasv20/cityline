@@ -32,7 +32,7 @@ def build(call_id, outcome, state, now):
         call_id=call_id,
         outcome=outcome,
         type=state.get("kind"),
-        address=state.get("street"),
+        address=state.get("location") or state.get("street"),
         description=state.get("description"),
         callback=state.get("phone"),
         faq_used=state.get("faq_used", []),

@@ -2,7 +2,7 @@
 
 import random
 
-from cityline import graph
+from cityline import db, graph
 from cityline.understand import Turn, UnderstandError
 
 MARKER = "ZXQ-MARKER"
@@ -36,7 +36,7 @@ def test_random_calls_never_break_the_rules(tmp_path):
             raise UnderstandError("down")
         return random_turn(rng)
 
-    agent = graph.Agent(tmp_path / "fuzz.db", understand=fake_model)
+    agent = graph.Agent(tmp_path / "fuzz.db", understand=fake_model, find_address=lambda conn, spoken, said: db.match_address(conn, spoken))
     reports = lambda call_id: agent.conn.execute("SELECT count(*) FROM reports WHERE call_id = ?", (call_id,)).fetchone()[0]
     outcomes = set()
 

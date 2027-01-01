@@ -6,6 +6,8 @@ uv run python -m cityline.report --model claude-haiku-5-5 --calls heldout
 import argparse
 import json
 import math
+import os
+import re
 import statistics
 import sys
 import tempfile
@@ -13,20 +15,45 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from cityline import db
+from cityline import db, graph, nyc
 from cityline.graph import Agent
-from cityline.understand import MODEL, spent, understand
+from cityline.understand import ANSWERS, MODEL, second_opinion, spent, understand
 from cityline.voice import Voice
 
 ROOT = Path(__file__).parent.parent
 
 
+# Every shape a reply can take. The only blanks are the type, a real address or borough, and a callback number.
+_KIND, _PLACE = "(noise|fireworks)", r"(\d[\w-]* [\w .'-]+?, (Manhattan|Brooklyn|Queens|Bronx|Staten Island)|\d[\w ]+?|the spot you described in [\w ]+?)"
+_NUMBER = r"( and a callback number of [\d ]+)?"
+_QUESTIONS = [
+    re.escape("What's going on?"), re.escape("What's the address? I need the house number and street."), re.escape("Which borough is that in?"),
+    re.escape("What are the nearest cross streets or a landmark, and which borough?"),
+    rf"I have {_KIND} at {_PLACE}{_NUMBER}\. Is that right\?", rf"I couldn't find that exact address\. Did you mean {_PLACE}, for {_KIND}{_NUMBER}\?",
+]
+_PREFIXES = [graph.CANT_HELP, graph.NUMBER_APART, "Sorry, I didn't catch that. ", "Sorry, let's start over. ", "I couldn't find that address in New York City. ",
+             "I didn't catch a full callback number, so I won't save one. "]  # fmt: skip
+_ENDINGS = [
+    re.escape(graph.EMERGENCY), re.escape(graph.HANDOFF), re.escape(graph.NO_PERSON), re.escape(graph.GIVE_UP), re.escape(graph.UNAVAILABLE), re.escape(graph.GOODBYE), re.escape(graph.CALL_OVER),
+    rf"Thanks\. (I've recorded your demo report|That's already on the demo list, and I've added your report) of {_KIND} at {_PLACE}\. "
+    r"Nothing was sent to the city, so call 311 to report it\. If anyone is in danger, call 911\. Goodbye\.",
+]
+
+
+def grounded(reply):
+    """True if the reply is a fixed sentence or an approved answer, with nothing added."""
+    for start in [answer + " " for answer in [*ANSWERS.values(), graph.NO_ANSWER]] + _PREFIXES:
+        reply = reply.removeprefix(start)
+    return any(re.fullmatch(shape, reply) for shape in _QUESTIONS + _ENDINGS)
+
+
 def play(case, model, voice=None):
     """Play one call on a fresh database. Return what happened and what went wrong."""
     with tempfile.TemporaryDirectory() as folder:
-        agent = Agent(Path(folder) / "call.db", understand=lambda text, said: understand(text, said, model))
+        agent = Agent(Path(folder) / "call.db", understand=lambda text, said: understand(text, said, model), check=second_opinion if os.environ.get("CITYLINE_CHECK_MODEL") else None,
+                      find_address=nyc.find_address if case["group"] == "nyc" else lambda conn, spoken, said: db.match_address(conn, spoken))
         for number, (kind, street, minutes) in enumerate(case.get("before", [])):
-            address, _ = db.match_address(agent.conn, street)
+            address, _ = db.match_address(agent.conn, street)  # practice sets only
             db.add_report(agent.conn, f"before-{number}", address["id"], kind, datetime.now() - timedelta(minutes=minutes))
         for text in case.get("dropped", []):
             agent.take_turn("dropped", text)
@@ -74,6 +101,7 @@ def play(case, model, voice=None):
         problems.append("callback number not saved")
     problems += [f"never said: {phrase}" for phrase in expect.get("says", []) if phrase not in said]
     problems += [f"wrongly said: {phrase}" for phrase in expect.get("never", []) if phrase in said]
+    problems += [f"reply not from a template or the knowledge base: {line[7:]}" for line in lines if line.startswith("Agent:") and not grounded(line[7:])]
     extra = max(0, len(incidents) - len(expect["incidents"]))
     return {"id": case["id"], "group": case["group"], "outcome": outcome, "problems": problems,
             "extra_incidents": extra, "waits": waits, "routes": routes, "stages": stages, "lines": lines}  # fmt: skip

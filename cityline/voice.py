@@ -96,7 +96,7 @@ class DeepgramListener:
         _guard()
         buffer = io.BytesIO()
         sf.write(buffer, audio, rate, format="WAV")
-        reply = json.loads(_deepgram("/v1/listen?model=nova-3&smart_format=true", buffer.getvalue(), "audio/wav"))
+        reply = json.loads(_deepgram("/v1/listen?model=nova-3&punctuate=true&numerals=true", buffer.getvalue(), "audio/wav"))
         add_spend(len(audio) / rate / 60 * STT_USD_PER_MINUTE)
         return reply["results"]["channels"][0]["alternatives"][0]["transcript"].strip()
 

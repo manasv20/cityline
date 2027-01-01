@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from cityline import graph, understand
+from cityline import db, graph, understand
 from cityline.understand import Turn, UnderstandError
 
 
@@ -29,7 +29,7 @@ def call(tmp_path):
                 raise step
             return step
 
-        agent = graph.Agent(tmp_path / "test.db", understand=fake)
+        agent = graph.Agent(tmp_path / "test.db", understand=fake, find_address=lambda conn, spoken, said: db.match_address(conn, spoken))
         agents.append(agent)
         return [agent.take_turn(call_id, text) for text in texts or ["words"] * len(turns)]
 
@@ -66,7 +66,7 @@ def test_incomplete_callback_number_is_not_saved(call):
 def test_second_caller_joins_the_incident(call):
     call(FIREWORKS, turn("yes"))
     *_, done = call(FIREWORKS, turn("yes"), call_id="call-2")
-    assert "already on our list" in done["reply"]
+    assert "already on the demo list" in done["reply"]
     assert (call.count("incidents"), call.count("reports")) == (1, 2)
 
 
@@ -83,8 +83,8 @@ def test_question_does_not_start_a_report(call):
 
 
 def test_side_question_returns_to_the_report(call):
-    *_, answered, done = call(FIREWORKS, turn("question", topic="fireworks_rules"), turn("yes"))
-    assert answered["reply"].startswith("Personal fireworks aren't allowed")
+    *_, answered, done = call(FIREWORKS, turn("question", topic="fireworks_legal"), turn("yes"))
+    assert answered["reply"].startswith(understand.ANSWERS["fireworks_legal"])
     assert answered["reply"].endswith("I have fireworks at 14 Alder Street. Is that right?")
     assert done["outcome"] == "filed"
 
@@ -122,16 +122,16 @@ def test_broken_model_hands_off_and_mentions_911(call):
     assert "call 911" in failed["reply"]
 
 
-def test_two_turns_not_understood_hand_off(call):
-    first, second = call(turn("unclear"), turn("unclear"))
-    assert first.get("outcome") is None
-    assert second["outcome"] == "handoff"
+def test_caller_gets_three_retries_before_handoff(call):
+    *asked, last = call(*[turn("unclear")] * 4)
+    assert [state.get("outcome") for state in asked] == [None, None, None]
+    assert last["outcome"] == "handoff"
 
 
 def test_silence_does_not_reach_the_model(call):
-    first, second = call(texts=["", "  "])
+    first, *_, last = call(texts=["", "  ", "", ""])
     assert first["reply"].startswith("Sorry, I didn't catch that.")
-    assert second["outcome"] == "handoff"
+    assert last["outcome"] == "handoff"
 
 
 def test_finished_call_stays_finished(call):
@@ -185,5 +185,37 @@ def test_finished_call_gives_a_structured_record(call):
 
 
 def test_a_very_long_call_goes_to_a_person(call):
-    states = call(*[turn("question", topic="quiet_hours")] * graph.MAX_TURNS, FIREWORKS)
+    states = call(*[turn("question", topic="fireworks_legal")] * graph.MAX_TURNS, FIREWORKS)
     assert states[-1]["outcome"] == "handoff"
+
+
+def test_asks_which_borough_before_confirming(tmp_path):
+    def finder(conn, spoken, said):
+        return db.match_address(conn, "14 Alder Street") if "queens" in said.lower() else (graph.nyc.NEED_BOROUGH, False)
+
+    script = iter([FIREWORKS, turn("unclear")])
+    agent = graph.Agent(tmp_path / "b.db", understand=lambda text, said: next(script), find_address=finder)
+    assert agent.take_turn("c", "fireworks")["reply"] == "Which borough is that in?"
+    assert agent.take_turn("c", "Queens")["reply"].endswith("Is that right?")
+    agent.close()
+
+
+def test_unknown_address_asks_for_a_landmark_and_still_records(tmp_path):
+    script = iter([turn(kind="noise"), turn("unclear"), turn("unclear"), turn("yes")])
+    agent = graph.Agent(tmp_path / "l.db", understand=lambda text, said: next(script))
+    agent.take_turn("c", "loud party")
+    assert "cross streets or a landmark" in agent.take_turn("c", "I don't know the address")["reply"]
+    asked = agent.take_turn("c", "Fifth Avenue and 42nd Street in Manhattan")
+    assert asked["reply"] == "I have noise at the spot you described in Manhattan. Is that right?"
+    done = agent.take_turn("c", "yes")
+    assert done["outcome"] == "filed" and "Fifth Avenue and 42nd" in done["record"]["address"]
+    agent.close()
+
+
+def test_not_knowing_the_address_still_gets_three_retries(tmp_path):
+    script = iter([turn(kind="noise")] + [turn("unclear")] * 5)
+    agent = graph.Agent(tmp_path / "r.db", understand=lambda text, said: next(script))
+    agent.take_turn("c", "loud party")
+    states = [agent.take_turn("c", "I don't know the address") for _ in range(5)]
+    assert [state.get("outcome") for state in states] == [None, None, None, None, "handoff"]
+    agent.close()

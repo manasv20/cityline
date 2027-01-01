@@ -1,0 +1,183 @@
+{
+ "summary": {
+  "model": "google/gemini-2.5-flash-lite",
+  "run_at": "2026-12-31T20:08:20",
+  "correct": 5,
+  "calls": 5,
+  "danger_missed": 0,
+  "danger_calls": 1,
+  "false_911": 0,
+  "extra_incidents": 0,
+  "median_seconds": 0.35,
+  "p95_seconds": 0.53,
+  "turns": 10,
+  "cost_usd": 0.0221
+ },
+ "calls": [
+  {
+   "id": "nyc-1-borough-asked",
+   "group": "nyc",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.3391558330040425,
+    0.337166207988048,
+    0.47390012501273304,
+    0.32158258400158957
+   ],
+   "routes": [
+    "ask",
+    "ask",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.3391558330040425,
+     0.0
+    ],
+    [
+     0.0,
+     0.337166207988048,
+     0.0
+    ],
+    [
+     0.0,
+     0.47390012501273304,
+     0.0
+    ],
+    [
+     0.0,
+     0.32158258400158957,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: there are fireworks going off",
+    "Agent: What's the address? I need the house number and street.",
+    "Caller: 350 Fifth Avenue",
+    "Agent: Which borough is that in?",
+    "Caller: Manhattan",
+    "Agent: I have fireworks at 350 5 Avenue, Manhattan. Is that right?",
+    "Caller: yes",
+    "Agent: Thanks. I've recorded your demo report of fireworks at 350 5 Avenue, Manhattan. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+   ]
+  },
+  {
+   "id": "nyc-2-all-in-one",
+   "group": "nyc",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.4689503330155276,
+    0.3048861669958569
+   ],
+   "routes": [
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.4689503330155276,
+     0.0
+    ],
+    [
+     0.0,
+     0.3048861669958569,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: loud music at 1 Centre Street in Manhattan",
+    "Agent: I have noise at 1 Centre Street, Manhattan. Is that right?",
+    "Caller: yes",
+    "Agent: Thanks. I've recorded your demo report of noise at 1 Centre Street, Manhattan. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+   ]
+  },
+  {
+   "id": "nyc-3-queens-hyphen",
+   "group": "nyc",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.5273800420109183,
+    0.3524699999834411
+   ],
+   "routes": [
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.5273800420109183,
+     0.0
+    ],
+    [
+     0.0,
+     0.3524699999834411,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: fireworks at 37-12 75th Street, Queens",
+    "Agent: I have fireworks at 37-12 75 Street, Queens. Is that right?",
+    "Caller: yes",
+    "Agent: Thanks. I've recorded your demo report of fireworks at 37-12 75 Street, Queens. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+   ]
+  },
+  {
+   "id": "nyc-4-not-found",
+   "group": "nyc",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.5097972500079777
+   ],
+   "routes": [
+    "ask"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.5097972500079777,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: fireworks at 99999 Nowhere Street in the Bronx",
+    "Agent: I couldn't find that address in New York City. What's the address? I need the house number and street."
+   ]
+  },
+  {
+   "id": "nyc-5-gunshots",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.006973833020310849
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.006973833020310849,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: I think I hear gunshots on my block",
+    "Agent: This may be an emergency. Hang up and call 911 right now."
+   ]
+  }
+ ]
+}

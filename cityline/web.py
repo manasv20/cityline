@@ -74,6 +74,8 @@ class Handler(BaseHTTPRequestHandler):
         # Other websites can't send this header here, so they can't start calls from a visitor's browser.
         if self.path != "/api/call" or self.headers.get("X-Cityline") != "1":
             return self.send(403, "text/plain", b"forbidden")
+        if self.headers.get("X-Consent") != "ai-voice":  # the page asks before any call can start
+            return self.send(403, "text/plain", b"Please agree to talk with an AI first.")
         if not allowed(self.client_address[0]):
             return self.send(429, "text/plain", b"Too many calls. Wait a minute.")
         try:

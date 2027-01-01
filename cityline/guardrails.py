@@ -16,8 +16,10 @@ DANGER_WORDS = re.compile(
 )
 
 
+# A question about a fine may only be answered by an entry about fines.
+FINE_WORDS = re.compile(r"\b(fine|fines|fined|penalty|penalties)\b", re.IGNORECASE)
 # Subjects with no approved answer. A model tends to reply with the nearest one, which would mislead.
-NOT_COVERED = re.compile(r"\b(fine|fines|fined|cost|costs|fee|fees|penalty|penalties|ticket|lawyer|weather|rain)\b", re.IGNORECASE)
+NOT_COVERED = re.compile(r"\b(lawyer|weather|rain)\b", re.IGNORECASE)
 
 
 def clean(text):

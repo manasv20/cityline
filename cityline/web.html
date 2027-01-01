@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lakemont non-emergency line (simulated)</title>
+<title>NYC non-emergency line (unofficial demo)</title>
 <style>
-  :root { --ink:#14213d; --mute:#5d6782; --line:#e3e7f0; --bg:#eef1f7; --card:#fff; --accent:#2b59c3; --go:#127a41; --stop:#c22a2a; --level:0; }
+  :root { --ink:#0b1f4d; --mute:#55607e; --line:#dfe3ee; --bg:#f3f1ea; --card:#fff; --accent:#0b3d91; --go:#127a41; --stop:#c22a2a; --level:0; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
   header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; max-width:1040px; margin:0 auto; padding:18px 20px 0; }
@@ -62,23 +62,37 @@
   #send { background:var(--accent); color:#fff; border-radius:12px; padding:0 18px; font-weight:600; }
   :disabled { opacity:.4; cursor:default; }
   @media (max-width:760px) { main { grid-template-columns:1fr; } .phone { padding:18px; } .orb { width:96px; height:96px; font-size:34px; } }
+  /* New York look: night sky, skyline and taxi yellow. Original artwork, no city logos. */
+  .sky { background:linear-gradient(#071436,#16306b); color:#fff; border-bottom:6px solid #f7b500; }
+  .sky header { padding-top:26px; } .sky header small { color:#c6d2f5; } .sky h1 { font-size:28px; letter-spacing:-.01em; }
+  .sky svg { display:block; width:100%; height:86px; margin-top:8px; }
+  .card { border-top:4px solid #f7b500; }
+  #call { background:#f7b500; color:#0b1f4d; }
+  .consent { display:flex; gap:8px; text-align:left; font-size:13px; color:var(--ink); margin-top:14px; cursor:pointer; }
+  .consent input { margin:3px 0 0; width:18px; height:18px; flex:none; accent-color:#0b3d91; }
 </style>
 </head>
 <body data-state="idle">
+<div class="sky">
 <header>
-  <div><h1>Lakemont non-emergency line</h1><small>Simulated call to a made-up city. No real phone call is placed.</small></div>
+  <div><h1>New York City New Year's line</h1><small>Unofficial open-source demo. Not the city or 311. Nothing is sent to anyone.</small></div>
   <div class="sos">In danger? Call 911</div>
 </header>
+<svg viewBox="0 0 1040 86" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#050d24" d="M0 86V52h40V38h28v48h10V46h52v40h12V28h30v58h14V54h46v32h10V36h18V24h10v12h18v50h16V48h58v38h12V32h34v54h10V60h50v26h14V20h8V10h4V0h4v10h4v10h8v66h18V44h44v42h12V34h30v52h10V56h56v30h14V26h24V16h12v10h24v60h12V50h50v36h16V38h36v48h10V58h60v28h12V42h40v44h28v0z"/>
+<g fill="#f7b500"><path d="M150 40h4v4h-4zM160 52h4v4h-4zM262 44h4v4h-4zM392 50h4v4h-4zM536 34h4v4h-4zM546 58h4v4h-4zM640 46h4v4h-4zM760 36h4v4h-4zM772 58h4v4h-4zM876 52h4v4h-4zM968 60h4v4h-4z"/></g></svg>
+</div>
 <main>
   <section class="card phone">
     <div class="orb" aria-hidden="true">📞</div>
-    <div id="status" role="status">Don't fill in the form. Just say it.</div>
-    <div id="hint">Press the button. An AI agent calls you and asks what's going on.</div>
+    <div id="status" role="status">Noise? Fireworks? Just say it.</div>
+    <div id="hint">An AI assistant calls you and asks what's going on.</div>
     <div id="timer"></div>
-    <button id="call" class="big">Call me</button>
+    <label class="consent"><input type="checkbox" id="consent"> I agree to talk with an AI, and to my voice being processed and the conversation saved as text.</label>
+    <button id="call" class="big" disabled>Call me</button>
     <button id="mute" class="big" aria-pressed="false" hidden>Mute microphone</button>
     <button id="hang" class="big" hidden>Hang up</button>
-    <p class="fine">You are talking to an AI, about a made-up city. It uses your microphone, sends your voice to speech services and keeps a record of the call.</p>
+    <p class="fine">Your voice goes to speech and AI services, and an address you give is checked with the city's address lookup. You can hang up at any time.</p>
   </section>
   <div class="side">
     <section class="card report" aria-live="polite">
@@ -108,7 +122,7 @@ const $ = id => document.getElementById(id);
 let call = null;  // the live call; null when hung up
 
 const STATES = {
-  idle: ["Don't fill in the form. Just say it.", "Press the button. An AI agent calls you and asks what's going on."],
+  idle: ["Noise? Fireworks? Just say it.", "An AI assistant calls you and asks what's going on."],
   ringing: ["Ringing…", "Allow the microphone if your browser asks."],
   speaking: ["Agent is speaking", "You can interrupt."],
   listening: ["Listening: your turn", "Just talk. You can also type."],
@@ -141,8 +155,8 @@ function chips(lines) {
 // Example answers for whatever the agent is likely asking next.
 function suggestions(report = {}) {
   if (report.confirming) return ["Yes, that's right", "No, that's wrong"];
-  if (!report.kind) return ["I want to report fireworks", "There's a loud party", "I want to talk to a person"];
-  return ["14 Alder Street", "What are the fireworks rules?"];
+  if (!report.kind) return ["I want to report fireworks", "There's a loud party", "Is there trash pickup tomorrow?"];
+  return ["350 5th Avenue, Manhattan", "Are fireworks legal?"];
 }
 
 function showReport(report = {}, outcome) {
@@ -207,7 +221,7 @@ async function dial() {
   room.on(RoomEvent.Disconnected, () => { if (call === mine) end("Call ended"); });
 
   try {
-    const response = await fetch("/api/call", { method: "POST", headers: { "X-Cityline": "1" }, signal: AbortSignal.timeout(15000) });
+    const response = await fetch("/api/call", { method: "POST", headers: { "X-Cityline": "1", "X-Consent": "ai-voice" }, signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error(await response.text());
     const { url, token } = await response.json();
     if (call !== mine) return;
@@ -258,6 +272,7 @@ function muted(on) {
 }
 
 $("call").onclick = dial;
+$("consent").onchange = event => { $("call").disabled = !event.target.checked; };
 $("mute").onclick = async () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";
   await call?.room.localParticipant.setMicrophoneEnabled(!on);

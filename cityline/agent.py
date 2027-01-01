@@ -18,6 +18,7 @@ providers.load_env()  # before the imports below, which read settings when loade
 
 from cityline import trace  # noqa: E402
 from cityline.graph import DIAL_GREETING, Agent  # noqa: E402
+from cityline.understand import second_opinion  # noqa: E402
 
 AGENT_NAME = "cityline"
 DB = os.environ.get("CITYLINE_DB", "cityline.db")
@@ -99,13 +100,14 @@ class Listener(LiveKitAgent):
 @server.rtc_session(agent_name=AGENT_NAME)
 async def entrypoint(ctx: JobContext):
     await ctx.connect()
-    brain = Agent(DB)
+    brain = Agent(DB, check=second_opinion if os.environ.get("CITYLINE_CHECK_MODEL") else None)
     vad = providers.make_vad()
     session = AgentSession(
         stt=providers.make_stt(vad),
         tts=providers.make_tts(),
         vad=vad,
-        turn_handling={"turn_detection": "vad", "interruption": {"mode": "vad", "min_words": 2}},
+        # Wait a full second of quiet, so a caller who pauses to think isn't cut off.
+        turn_handling={"turn_detection": "vad", "endpointing": {"min_delay": 1.0}, "interruption": {"mode": "vad", "min_words": 2}},
         user_away_timeout=10,
     )
     call = Call(ctx, session, brain)

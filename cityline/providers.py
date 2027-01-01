@@ -13,7 +13,7 @@ from livekit.plugins import deepgram, elevenlabs, openai, silero
 
 # name -> (the key it needs, how to build it)
 STT = {
-    "deepgram": ("DEEPGRAM_API_KEY", lambda: deepgram.STT(model="nova-3")),
+    "deepgram": ("DEEPGRAM_API_KEY", lambda: deepgram.STT(model="nova-3", numerals=True)),  # house numbers as digits
     "openai": ("OPENAI_API_KEY", lambda: openai.STT()),
 }
 TTS = {
