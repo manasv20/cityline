@@ -13,7 +13,7 @@ from cityline import db, i18n, nyc, records, trace
 from cityline.i18n import tr
 from cityline.guardrails import DANGER_WORDS, MAX_INPUT_CHARS, FINE_WORDS, MAX_TURNS, NOT_COVERED, clean, safe_chat
 from cityline.seed import seed
-from cityline.understand import ANSWERS, UnderstandError, understand
+from cityline.understand import ANSWERS, Turn, UnderstandError, understand
 
 _NOTICE = (
     "I'm an AI assistant on an unofficial New York City demo, not the city or 311. "
@@ -221,6 +221,9 @@ class Agent:
             return self.missed(state)
         if state.get("turns", 0) > MAX_TURNS:
             return {"route": "handoff", "reason": "call too long"}
+        # The answer to "which borough?" needs no model, which can take a bare "Manhattan" for a question.
+        if state.get("pending_address") and nyc.BOROUGHS.search(text) and not nyc.BOROUGHS.sub("", text).strip(" ,.!。"):
+            return self.route(state, Turn(intent="report", kind=None, address=None, phone=None, topic=None, danger=False))
 
         started = time.perf_counter()
         try:

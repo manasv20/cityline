@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from cityline import db, graph, understand
+from cityline import db, graph, nyc, understand
 from cityline.guardrails import safe_chat
 from cityline.understand import Turn, UnderstandError
 
@@ -251,4 +251,18 @@ def test_refusing_the_ai_gets_a_person_when_staff_are_available(tmp_path):
     agent = graph.Agent(tmp_path / "c.db", ask_consent=True, transfer=True)
     state = agent.take_turn("a", "no")
     assert (state["reply"], state["outcome"]) == (graph.HOLD, "handoff")
+    agent.close()
+
+
+def test_a_bare_borough_answers_which_borough_without_the_model(tmp_path):
+    def model(text, agent_said):
+        assert text != "Manhattan.", "the model was asked about a bare borough"
+        return turn(kind="fireworks", address="350 Fifth Avenue")
+
+    def find(conn, spoken, said):
+        return (db.match_address(conn, "14 Alder Street")[0], True) if "Manhattan" in said else (nyc.NEED_BOROUGH, False)
+
+    agent = graph.Agent(tmp_path / "test.db", understand=model, find_address=find)
+    assert agent.take_turn("call-1", "fireworks at 350 Fifth Avenue")["reply"] == graph.ASK_BOROUGH
+    assert agent.take_turn("call-1", "Manhattan.")["confirming"]
     agent.close()

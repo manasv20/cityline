@@ -58,7 +58,7 @@ SYSTEM = f"""You read one thing a caller said to a New York City non-emergency d
 
 intent:
 - report: telling us about noise or fireworks, giving or correcting a detail of the report, or saying they want to report something without saying what yet
-- question: asking for information, including whether they are talking to a person or a machine. If they also say what is happening and where, the intent is report.
+- question: asking for information (speech-to-text often drops the question mark, so "fireworks are allowed here" is a question), including whether they are talking to a person or a machine. If they also say what is happening and where, the intent is report.
 - person: asks to be passed to a human
 - yes / no: agreeing or disagreeing with what the agent just said
 - bye: finished, declines further help, or says goodbye

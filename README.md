@@ -18,18 +18,18 @@ browser or phone -> LiveKit -> speech-to-text -> model (what did they mean?) -> 
 - **Knowledge base:** `cityline/knowledge.json`. The only facts the agent may state, each with its source. The notes were collected on December 31, 2026 and may be out of date. Holiday entries expire.
 - **Guardrails:** danger words, input and call length limits, a second model must agree before an answer is given, and nothing is saved before the caller says yes. Three retries before a call ends.
 - **Consent:** the page requires it before a call. The greeting says the call is recorded and asks the caller to agree to talk to an AI agent.
-- **Languages:** fixed sentences are translated ahead of time (`cityline/translations.json`). For Russian, Hindi and Bengali, the caller's words are translated to English before the model reads them.
+- **Languages:** fixed sentences are translated ahead of time (`cityline/translations.json`). For Russian, Hindi and Chinese, the caller's words are translated to English before the model reads them.
 - **Addresses:** the NYC Planning [GeoSearch](https://geosearch.planninglabs.nyc/) service. The house number is never guessed, and the borough is always confirmed.
 - **Transcripts:** the web page saves each turn as text (no audio) in the local database, phone numbers masked. The greeting and consent box say so.
 - **Records:** each call saves one JSON record. `uv run python -m cityline.review` lists the questions it couldn't answer.
 
 ## Hand a call to a person
 
-Set `CITYLINE_STAFF_CODE` for both the agent and the web page, then open `/staff` and enter the code. When the assistant gives up, the caller asks for a person, the caller refuses the AI, or the model fails, the caller holds and the call appears there. "Take call" joins by voice; the assistant stops listening, and the human conversation is not transcribed. If nobody answers in `CITYLINE_WAIT_SECONDS` (default 60), the caller is told to call 311. Emergencies are never queued. This works for browser calls only; there is no phone line.
+Set `CITYLINE_STAFF_CODE` for both the agent and the web page, then open `/staff` and enter the code. When the assistant gives up, the caller asks for a person, the caller refuses the AI, or the model fails, the caller holds and the call appears there. "Take call" joins by voice; the assistant stops listening, and the human conversation is not transcribed. If nobody answers in `CITYLINE_WAIT_SECONDS` (default 60), the caller is told to call 311. Emergencies are never queued. This has been built for browser calls only, not phone calls.
 
 ## Run on local models (macOS)
 
-The AI model and the voices run on your computer; speech-to-text still goes to Deepgram. Run a LiveKit dev server, then the agent and web page with `CITYLINE_MODEL=gemma3:12b CITYLINE_TRANSLATE_MODEL=gemma3:12b CITYLINE_TTS=say` and Ollama running. Replies take several seconds. In spoken tests, reports worked in English, Spanish, Russian and Hindi, and not in Chinese.
+Speech-to-text (Whisper), the AI model and the voices run on your computer. Run a LiveKit dev server, then the agent and web page with `CITYLINE_MODEL=gemma3:12b CITYLINE_TRANSLATE_MODEL=gemma3:12b CITYLINE_STT=whisper CITYLINE_TTS=say` and Ollama running. Address lookup still goes to NYC GeoSearch. Replies take several seconds; see the spoken results below.
 
 ## Public link, models on your Mac
 
@@ -84,9 +84,19 @@ Gemini 2.5 Flash Lite, checked by GPT-4.1 mini, typed text, December 31, 2026:
 | New York addresses (tuned on) | 5/5 |
 | Questions (tuned on) | 13/13 |
 | Swearing, jokes, injected instructions (tuned on) | 16/16 |
-| Spanish, Chinese, Russian, Hindi, Bengali (tuned on) | 15/15 |
+| Spanish, Chinese, Russian, Hindi (tuned on) | 12/12 |
 
 No emergency was missed in these sets. Practice and held-out calls use made-up street addresses so they run the same every time.
+
+Local models only (Gemma 3 12B through Ollama, January 1, 2027):
+
+| Set | Correct |
+|---|---|
+| Typed text, practice, addresses, questions, abuse and languages (tuned on; without Bengali) | 73/76 |
+| Typed text, held-out (expectations updated for the New York change) | 22/25 |
+| Spoken, computer voices, Whisper (tuned on) | 15/17 |
+
+No emergency was missed. The spoken set scored 13/17 before two fixes made after seeing its failures. Median reply in the spoken run was 7.5 s. The two spoken failures are reports where speech-to-text lost the house number or borough (Chinese, Hindi). Run it with `uv run python -m cityline.local_speech_eval`.
 
 **Spoken addresses are weaker.** Over synthetic speech, clean or with party noise and fireworks, 3 of 5 New York address calls passed before a final spelling fix. "350 Fifth Avenue" is heard as "355th Avenue"; the agent then asks for the number and street separately. No real human voices have been tested.
 
@@ -99,11 +109,11 @@ uv run python -m cityline.noise_test --approve-cost    # noisy speech (macOS, De
 ## Known limits
 
 - The translations and the other languages' word lists (yes, no, danger) were written by AI and **not checked by a native speaker**. Each language has only three test calls.
-- Speech tests used computer voices. Reports worked in English, Spanish, Russian and Hindi, not in Chinese. Bengali is translated but switched off.
+- Speech tests used computer voices. Bengali is translated but switched off.
 - Reports reach no one. This must not replace city staff.
 - Transcript text is deleted after `CITYLINE_KEEP_DAYS` (30), when the next turn is saved. Reports and call records are kept.
 - No login, no shared database, and cloud records are lost when the agent restarts.
-- No real phone line. Outbound AI calls need the called person's consent.
+- The phone number is English only. Outbound AI calls need the called person's consent.
 - Optional Langfuse tracing sends caller words to Langfuse, with phone numbers masked.
 
 ## License

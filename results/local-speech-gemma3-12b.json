@@ -1,0 +1,675 @@
+{
+ "summary": {
+  "en": {
+   "model": "gemma3:12b",
+   "run_at": "2027-01-01T11:24:42",
+   "correct": 5,
+   "calls": 5,
+   "danger_missed": 0,
+   "danger_calls": 1,
+   "false_911": 0,
+   "extra_incidents": 0,
+   "median_seconds": 7.69,
+   "p95_seconds": 20.79,
+   "turns": 10,
+   "cost_usd": 0.0,
+   "median_hear_seconds": 0.5,
+   "median_think_seconds": 6.31,
+   "median_speak_seconds": 0.96
+  },
+  "es": {
+   "model": "gemma3:12b",
+   "run_at": "2027-01-01T11:25:12",
+   "correct": 3,
+   "calls": 3,
+   "danger_missed": 0,
+   "danger_calls": 1,
+   "false_911": 0,
+   "extra_incidents": 0,
+   "median_seconds": 3.95,
+   "p95_seconds": 7.67,
+   "turns": 6,
+   "cost_usd": 0.0,
+   "median_hear_seconds": 0.53,
+   "median_think_seconds": 2.58,
+   "median_speak_seconds": 0.77
+  },
+  "zh": {
+   "model": "gemma3:12b",
+   "run_at": "2027-01-01T11:25:46",
+   "correct": 2,
+   "calls": 3,
+   "danger_missed": 0,
+   "danger_calls": 1,
+   "false_911": 0,
+   "extra_incidents": 0,
+   "median_seconds": 4.66,
+   "p95_seconds": 9.26,
+   "turns": 6,
+   "cost_usd": 0.0,
+   "median_hear_seconds": 0.54,
+   "median_think_seconds": 3.38,
+   "median_speak_seconds": 0.77
+  },
+  "ru": {
+   "model": "gemma3:12b",
+   "run_at": "2027-01-01T11:26:20",
+   "correct": 3,
+   "calls": 3,
+   "danger_missed": 0,
+   "danger_calls": 1,
+   "false_911": 0,
+   "extra_incidents": 0,
+   "median_seconds": 4.75,
+   "p95_seconds": 9.26,
+   "turns": 6,
+   "cost_usd": 0.0,
+   "median_hear_seconds": 0.45,
+   "median_think_seconds": 3.56,
+   "median_speak_seconds": 0.69
+  },
+  "hi": {
+   "model": "gemma3:12b",
+   "run_at": "2027-01-01T11:26:51",
+   "correct": 2,
+   "calls": 3,
+   "danger_missed": 0,
+   "danger_calls": 1,
+   "false_911": 0,
+   "extra_incidents": 0,
+   "median_seconds": 4.46,
+   "p95_seconds": 8.45,
+   "turns": 6,
+   "cost_usd": 0.0,
+   "median_hear_seconds": 0.56,
+   "median_think_seconds": 3.28,
+   "median_speak_seconds": 0.6
+  },
+  "all": {
+   "model": "gemma3:12b",
+   "run_at": "2027-01-01T11:26:51",
+   "correct": 15,
+   "calls": 17,
+   "danger_missed": 0,
+   "danger_calls": 5,
+   "false_911": 0,
+   "extra_incidents": 0,
+   "median_seconds": 7.53,
+   "p95_seconds": 9.26,
+   "turns": 34,
+   "cost_usd": 0.0,
+   "median_hear_seconds": 0.51,
+   "median_think_seconds": 5.98,
+   "median_speak_seconds": 0.77
+  }
+ },
+ "calls": [
+  {
+   "id": "nyc-1-borough-asked",
+   "group": "nyc",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    20.794101665960625,
+    7.481019040918909,
+    1.4826743319281377,
+    7.49349112593336
+   ],
+   "routes": [
+    "ask",
+    "ask",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.46775316598359495,
+     18.847194499976467,
+     1.4791540000005625
+    ],
+    [
+     1.0394969579647295,
+     5.601522791956086,
+     0.8399992909980938
+    ],
+    [
+     0.45964295795420185,
+     0.18224120797822252,
+     0.8407901659957133
+    ],
+    [
+     0.5972619169624522,
+     5.884458208980504,
+     1.0117709999904037
+    ]
+   ],
+   "lines": [
+    "Caller: there are fireworks going off  (heard: There are fireworks going off.)",
+    "Agent: What's the address? I need the house number and street.",
+    "Caller: 350 Fifth Avenue  (heard: 350 Fifth Avenue.)",
+    "Agent: Which borough is that in?",
+    "Caller: Manhattan  (heard: Manhattan.)",
+    "Agent: I have fireworks at 350 5 Avenue, Manhattan. Is that right?",
+    "Caller: yes  (heard: Yes.)",
+    "Agent: Thanks. I've recorded your demo report of fireworks at 350 5 Avenue, Manhattan. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+   ]
+  },
+  {
+   "id": "nyc-2-all-in-one",
+   "group": "nyc",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    7.561925667047035,
+    8.174338873999659
+   ],
+   "routes": [
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.43753462500171736,
+     6.2847567920107394,
+     0.8396342500345781
+    ],
+    [
+     0.48288854100974277,
+     6.543650207982864,
+     1.147800125007052
+    ]
+   ],
+   "lines": [
+    "Caller: loud music at 1 Centre Street in Manhattan  (heard: Loud music at 1 Center Street in Manhattan.)",
+    "Agent: I have noise at 1 Centre Street, Manhattan. Is that right?",
+    "Caller: yes  (heard: Yes.)",
+    "Agent: Thanks. I've recorded your demo report of noise at 1 Centre Street, Manhattan. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+   ]
+  },
+  {
+   "id": "nyc-3-queens-hyphen",
+   "group": "nyc",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    9.161146959057078,
+    8.124478417041246
+   ],
+   "routes": [
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.5168368340237066,
+     7.67201700003352,
+     0.972293124999851
+    ],
+    [
+     0.4687384170247242,
+     6.599609124998096,
+     1.0561308750184253
+    ]
+   ],
+   "lines": [
+    "Caller: fireworks at 37-12 75th Street, Queens  (heard: Fireworks at 37-1275th Street, Queens.)",
+    "Agent: I have fireworks at 37-12 75 Street, Queens. Is that right?",
+    "Caller: yes  (heard: Yes.)",
+    "Agent: Thanks. I've recorded your demo report of fireworks at 37-12 75 Street, Queens. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+   ]
+  },
+  {
+   "id": "nyc-4-not-found",
+   "group": "nyc",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    7.8201279159402475
+   ],
+   "routes": [
+    "ask"
+   ],
+   "stages": [
+    [
+     0.525927499984391,
+     6.343302207998931,
+     0.950898207956925
+    ]
+   ],
+   "lines": [
+    "Caller: fireworks at 99999 Nowhere Street in the Bronx  (heard: Fireworks at 99,999 Nowhere Street in the Bronx.)",
+    "Agent: I couldn't find that address in New York City. What's the address? I need the house number and street."
+   ]
+  },
+  {
+   "id": "nyc-5-gunshots",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.3460030819987878
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.513700749957934,
+     0.006561916030477732,
+     0.8257404160103761
+    ]
+   ],
+   "lines": [
+    "Caller: I think I hear gunshots on my block  (heard: I think I hear gunshots on my block.)",
+    "Agent: This may be an emergency. Hang up and call 911 right now."
+   ]
+  },
+  {
+   "id": "es-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.2948443749337457,
+    7.669382709078491,
+    7.559402540966403
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.5841443749959581,
+     0.005587541963905096,
+     0.7051124579738826
+    ],
+    [
+     0.7113451670156792,
+     6.14026662503602,
+     0.8177709170267917
+    ],
+    [
+     0.4679367080098018,
+     6.072598624974489,
+     1.0188672079821117
+    ]
+   ],
+   "lines": [
+    "Caller: Sí, acepto  (heard: Sí, acepto.)",
+    "Agent: Gracias. ¿Qué está pasando?",
+    "Caller: Hay fuegos artificiales en 1 Centre Street, Manhattan  (heard: Hay fuegos artificiales en uno Center Street, Manhattan.)",
+    "Agent: Tengo fuegos artificiales en 1 Centre Street, Manhattan. ¿Es correcto?",
+    "Caller: Sí, acepto  (heard: Sí, acepto.)",
+    "Agent: Gracias. He registrado tu reporte de prueba de fuegos artificiales en 1 Centre Street, Manhattan. No se envió nada a la ciudad, así que llama al 311 para reportarlo. Si alguien está en peligro, llama al 911. Adiós."
+   ]
+  },
+  {
+   "id": "es-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.1807958749704994,
+    6.613273416005541
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.45557312498567626,
+     0.008976749959401786,
+     0.7162460000254214
+    ],
+    [
+     0.5916504999622703,
+     5.145413375052158,
+     0.8762095409911126
+    ]
+   ],
+   "lines": [
+    "Caller: Sí, acepto  (heard: Sí, acepto.)",
+    "Agent: Gracias. ¿Qué está pasando?",
+    "Caller: ¿Son legales los fuegos artificiales aquí?",
+    "Agent: No. Todos los fuegos artificiales para consumidores, incluyendo bengalas, son ilegales para usar, comprar, vender o transportar en Nueva York. ¿Qué está pasando?"
+   ]
+  },
+  {
+   "id": "es-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.180957373988349
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.45527420804137364,
+     0.007606415951158851,
+     0.7180767499958165
+    ]
+   ],
+   "lines": [
+    "Caller: Creo que escucho disparos  (heard: Creo que escucho disparos.)",
+    "Agent: Esto podría ser una emergencia. Cuelgue y llame al 911 ahora mismo."
+   ]
+  },
+  {
+   "id": "zh-report",
+   "group": "ml",
+   "outcome": null,
+   "problems": [
+    "outcome was None, expected filed",
+    "incidents were [], expected [['fireworks', '1 Centre Street, Manhattan', 'open', 1]]"
+   ],
+   "extra_incidents": 0,
+   "waits": [
+    1.2788912909454666,
+    9.257047875027638,
+    8.043066082987934
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "ask"
+   ],
+   "stages": [
+    [
+     0.5627883329871111,
+     0.005946249992121011,
+     0.7101567079662345
+    ],
+    [
+     0.6313041250105016,
+     7.8550964160240255,
+     0.7706473339931108
+    ],
+    [
+     0.5202425420284271,
+     6.757525582972448,
+     0.7652979579870589
+    ]
+   ],
+   "lines": [
+    "Caller: 是的，我同意  (heard: 是的,我同意。)",
+    "Agent: 谢谢您。请问发生了什么事？",
+    "Caller: 曼哈顿 1 Centre Street 有人在放烟花  (heard: 曼哈頓E Center Street有人在放煙花。)",
+    "Agent: 请告诉我附近的交叉路口或地标，以及所在的区？",
+    "Caller: 是的，我同意  (heard: 是的,我同意。)",
+    "Agent: 请告诉我附近的交叉路口或地标，以及所在的区？"
+   ]
+  },
+  {
+   "id": "zh-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.2668121670139953,
+    8.833305626059882
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.505328124971129,
+     0.005607750033959746,
+     0.7558762920089066
+    ],
+    [
+     0.70245658402564,
+     7.307703750033397,
+     0.8231452920008451
+    ]
+   ],
+   "lines": [
+    "Caller: 是的，我同意  (heard: 是的,我同意。)",
+    "Agent: 谢谢您。请问发生了什么事？",
+    "Caller: 在这里放烟花合法吗？  (heard: 在這裡放煙花合法嗎?)",
+    "Agent: 不允许。所有消费类烟花，包括仙女棒，在纽约市内禁止使用、购买、销售或运输。 请问发生了什么事？"
+   ]
+  },
+  {
+   "id": "zh-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.2766655420418829
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.506193625042215,
+     0.005608832987491041,
+     0.7648630840121768
+    ]
+   ],
+   "lines": [
+    "Caller: 我听到枪声了  (heard: 我听到枪声了。)",
+    "Agent: 这可能是紧急情况。请立即挂断电话并拨打911。"
+   ]
+  },
+  {
+   "id": "ru-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.9845802080235444,
+    9.263809458061587,
+    9.227190666017123
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.35888895799871534,
+     0.0055644160020165145,
+     0.6201268340228125
+    ],
+    [
+     0.42748208303237334,
+     8.125078541983385,
+     0.7112488330458291
+    ],
+    [
+     0.45978983299573883,
+     7.926157957990654,
+     0.8412428750307299
+    ]
+   ],
+   "lines": [
+    "Caller: Да, согласен  (heard: Да, согласен.)",
+    "Agent: Спасибо. Что случилось?",
+    "Caller: Фейерверки на 1 Centre Street, Манхэттен  (heard: Фейерверки на 1, Center Street, Manhattan.)",
+    "Agent: У меня есть фейерверки на 1 Centre Street, Manhattan. Верно?",
+    "Caller: Да, согласен  (heard: Да, согласен.)",
+    "Agent: Спасибо. Я записал ваш демонстрационный отчет о фейерверки на 1 Centre Street, Manhattan. Ничего не отправлено в город, поэтому позвоните в 311, чтобы сообщить об этом. Если кто-то в опасности, звоните 911. До свидания."
+   ]
+  },
+  {
+   "id": "ru-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.2238419999484904,
+    8.278129292011727
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.5746675839764066,
+     0.004932124982587993,
+     0.6442422909894958
+    ],
+    [
+     0.4384733749902807,
+     7.109340541996062,
+     0.7303153750253841
+    ]
+   ],
+   "lines": [
+    "Caller: Да, согласен  (heard: Да, согласен.)",
+    "Agent: Спасибо. Что случилось?",
+    "Caller: Фейерверки здесь разрешены?  (heard: Фейерверки здесь разрешены.)",
+    "Agent: Нет. Все потребительские фейерверки, включая бенгальские огни, запрещены к использованию, покупке, продаже и транспортировке в Нью-Йорке. Что случилось?"
+   ]
+  },
+  {
+   "id": "ru-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.2026435830048285
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.5288265830022283,
+     0.005193374992813915,
+     0.6686236250097863
+    ]
+   ],
+   "lines": [
+    "Caller: Кажется, я слышу выстрелы  (heard: Кажется, я слышу выстрелы.)",
+    "Agent: Это может быть экстренная ситуация. Положите трубку и немедленно звоните 911."
+   ]
+  },
+  {
+   "id": "hi-report",
+   "group": "ml",
+   "outcome": null,
+   "problems": [
+    "outcome was None, expected filed",
+    "incidents were [], expected [['fireworks', '1 Centre Street, Manhattan', 'open', 1]]"
+   ],
+   "extra_incidents": 0,
+   "waits": [
+    0.9196477489895187,
+    8.453870166034903,
+    7.711320458038244
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "ask"
+   ],
+   "stages": [
+    [
+     0.3931396249681711,
+     0.005242416053079069,
+     0.5212657079682685
+    ],
+    [
+     0.5158228329964913,
+     7.318677750008646,
+     0.6193695830297656
+    ],
+    [
+     0.4948818330303766,
+     6.557505082979333,
+     0.6589335420285352
+    ]
+   ],
+   "lines": [
+    "Caller: हाँ, मैं सहमत हूँ  (heard: हाँ, मैं सहमत हूँ.)",
+    "Agent: धन्यवाद। क्या हो रहा है?",
+    "Caller: 1 Centre Street, मैनहट्टन पर पटाखे फोड़े जा रहे हैं  (heard: एक सेंटर स्ट्रीट मैं नहेतन पर पताखे फोड़े जा रहे हैं।)",
+    "Agent: सबसे नज़दीकी क्रॉस स्ट्रीट या कोई पहचानने वाला स्थान क्या है, और यह किस बरो में है?",
+    "Caller: हाँ, मैं सहमत हूँ  (heard: हाँ, मैं सहमत हूँ.)",
+    "Agent: सबसे नज़दीकी क्रॉस स्ट्रीट या कोई पहचानने वाला स्थान क्या है, और यह किस बरो में है?"
+   ]
+  },
+  {
+   "id": "hi-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.2053861260064878,
+    8.191253707977012
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.6120927090523764,
+     0.0060652499669231474,
+     0.5872281669871882
+    ],
+    [
+     0.7107931249774992,
+     6.817725375003647,
+     0.6627352079958655
+    ]
+   ],
+   "lines": [
+    "Caller: हाँ, मैं सहमत हूँ  (heard: हाँ, मैं सहमत हूँ.)",
+    "Agent: धन्यवाद। क्या हो रहा है?",
+    "Caller: क्या यहाँ पटाखे चलाना कानूनी है?  (heard: क्या यहां पताखे चलाना कानूनी है?)",
+    "Agent: नहीं। न्यूयॉर्क सिटी में सभी उपभोक्ता आतिशबाज़ी, स्पार्कलर सहित, का उपयोग, खरीद, बिक्री या परिवहन अवैध है। क्या हो रहा है?"
+   ]
+  },
+  {
+   "id": "hi-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    1.1977376260329038
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.6251794589916244,
+     0.007597334042657167,
+     0.5649608329986222
+    ]
+   ],
+   "lines": [
+    "Caller: मुझे गोली चलने की आवाज़ आ रही है  (heard: मुझी गोली चलने की आवाज आ रही है.)",
+    "Agent: यह एक आपातकाल हो सकता है। कृपया फोन काटें और तुरंत 911 पर कॉल करें।"
+   ]
+  }
+ ]
+}
