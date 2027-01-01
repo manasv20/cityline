@@ -25,3 +25,15 @@ def test_a_disputed_answer_is_not_given(tmp_path):
 def test_review_counts_what_could_not_be_answered():
     records = [{"unanswered": ["Is it snowing?"], "handoff_reason": "system error: down"}, {"unanswered": ["is it snowing"]}]
     assert review.summarize(records) == ([("is it snowing", 2)], [("system error", 1)])
+
+
+def test_nothing_happens_until_the_caller_consents(tmp_path):
+    def model(text, agent_said):
+        raise AssertionError("the model was called before consent")
+
+    agent = graph.Agent(tmp_path / "c.db", understand=model, ask_consent=True)
+    assert agent.take_turn("a", "there are fireworks")["reply"] == graph.CONSENT_AGAIN
+    assert agent.take_turn("a", "yes I do")["reply"] == "Thank you. What's going on?"
+    assert agent.take_turn("b", "no I don't")["reply"] == graph.NO_CONSENT
+    assert agent.take_turn("c", "I hear gunshots")["outcome"] == "emergency"
+    agent.close()

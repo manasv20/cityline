@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff: calls waiting (unofficial demo)</title>
+<style>
+  body { font:16px/1.5 system-ui,sans-serif; max-width:640px; margin:0 auto; padding:16px; color:#0b1f4d; background:#f3f1ea; }
+  .call { background:#fff; border-top:4px solid #f7b500; border-radius:12px; padding:12px 14px; margin:10px 0; }
+  button, input { font:inherit; min-height:44px; border-radius:10px; padding:0 16px; }
+  button { background:#0b3d91; color:#fff; border:0; cursor:pointer; } #end { background:#c22a2a; } [hidden] { display:none; }
+</style>
+</head>
+<body>
+<h1>Calls waiting for a person</h1>
+<p><input type="password" id="code" placeholder="Staff code" aria-label="Staff code"></p>
+<p id="status" role="status"></p>
+<button id="end" hidden>End call</button>
+<div id="list"></div>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js" integrity="sha384-g+JnYDMRw2v8aUuqGfwPsYxX6Zm+G0OyBebeLZJV60vNdvpbiNvrywpMOVpM5j0b" crossorigin="anonymous"></script>
+<script>
+const $ = id => document.getElementById(id);
+$("code").value = new URLSearchParams(location.hash.slice(1)).get("code") || "";
+let room = null;
+
+const post = (path, extra = {}) => fetch(path, { method: "POST", headers: { "X-Cityline": "1", "X-Staff-Code": $("code").value, ...extra } });
+
+async function refresh() {
+  if (room || !$("code").value) return;
+  const response = await post("/api/staff/queue");
+  if (!response.ok) { $("status").textContent = await response.text(); return; }
+  const calls = await response.json();
+  $("status").textContent = calls.length ? "" : "Nobody is waiting.";
+  $("list").replaceChildren(...calls.map(call => {
+    const card = Object.assign(document.createElement("div"), { className: "call" });
+    const lines = [
+      `Why: ${call.reason || "-"}   Language: ${call.lang}   Waiting: ${Math.max(0, Math.round(Date.now() / 1000 - call.since))}s`,
+      `Report so far: ${call.kind || "-"} at ${call.street || "-"}   Callback: ${call.phone || "-"}`,
+      `Last heard: ${call.heard || "-"}`,
+    ];
+    card.append(...lines.map(text => Object.assign(document.createElement("div"), { textContent: text })));
+    const button = Object.assign(document.createElement("button"), { textContent: "Take call" });
+    button.onclick = () => take(call.room);
+    card.append(button);
+    return card;
+  }));
+}
+
+function done(why) {
+  room?.disconnect();
+  room = null;
+  $("end").hidden = true;
+  $("status").textContent = why;
+}
+
+async function take(name) {
+  const response = await post("/api/staff/join", { "X-Room": name });
+  if (!response.ok) { $("status").textContent = await response.text(); return; }
+  const { url, token } = await response.json();
+  const { Room, RoomEvent } = LivekitClient;
+  room = new Room();
+  room.on(RoomEvent.TrackSubscribed, track => { if (track.kind === "audio") document.body.append(track.attach()); });
+  room.on(RoomEvent.Disconnected, () => { if (room) done("Call ended."); });
+  await room.connect(url, token);
+  await room.startAudio();
+  await room.localParticipant.setMicrophoneEnabled(true);
+  $("list").replaceChildren();
+  $("end").hidden = false;
+  $("status").textContent = "You are on the call. Wait for the assistant to finish, then speak.";
+}
+
+$("end").onclick = () => done("You ended the call.");
+setInterval(() => refresh().catch(() => { $("status").textContent = "Can't reach the server."; }), 2000);
+</script>
+</body>
+</html>

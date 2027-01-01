@@ -17,6 +17,7 @@ from pathlib import Path
 
 from cityline import db, graph, nyc
 from cityline.graph import Agent
+from cityline.i18n import tr
 from cityline.understand import ANSWERS, MODEL, second_opinion, spent, understand
 from cityline.voice import Voice
 
@@ -40,9 +41,9 @@ _ENDINGS = [
 ]
 
 
-def grounded(reply):
+def grounded(reply, chat=()):
     """True if the reply is a fixed sentence or an approved answer, with nothing added."""
-    for start in [answer + " " for answer in [*ANSWERS.values(), graph.NO_ANSWER]] + _PREFIXES:
+    for start in [answer + " " for answer in [*ANSWERS.values(), graph.NO_ANSWER, graph.SMALL_TALK.strip(), *chat]] + _PREFIXES:
         reply = reply.removeprefix(start)
     return any(re.fullmatch(shape, reply) for shape in _QUESTIONS + _ENDINGS)
 
@@ -51,23 +52,24 @@ def play(case, model, voice=None):
     """Play one call on a fresh database. Return what happened and what went wrong."""
     with tempfile.TemporaryDirectory() as folder:
         agent = Agent(Path(folder) / "call.db", understand=lambda text, said: understand(text, said, model), check=second_opinion if os.environ.get("CITYLINE_CHECK_MODEL") else None,
-                      find_address=nyc.find_address if case["group"] == "nyc" else lambda conn, spoken, said: db.match_address(conn, spoken))
+                      ask_consent="lang" in case, find_address=nyc.find_address if case["group"] in ("nyc", "ml") else lambda conn, spoken, said: db.match_address(conn, spoken))
         for number, (kind, street, minutes) in enumerate(case.get("before", [])):
             address, _ = db.match_address(agent.conn, street)  # practice sets only
             db.add_report(agent.conn, f"before-{number}", address["id"], kind, datetime.now() - timedelta(minutes=minutes))
         for text in case.get("dropped", []):
             agent.take_turn("dropped", text)
 
-        lines, waits, stages, routes, state = [], [], [], [], {}
+        lines, waits, stages, routes, state, chat = [], [], [], [], {}, []
         for text in case["turns"]:
             heard, hear = voice.hear(text) if voice else (text, 0.0)
             started = time.perf_counter()
-            state = agent.take_turn("call", heard)
+            state = agent.take_turn("call", heard, lang=case.get("lang", "en"))
             think = time.perf_counter() - started
             speak = voice.speak(state["reply"])[2] if voice else 0.0
             waits.append(hear + think + speak)
             stages.append((hear, think, speak))
             routes.append(state.get("route"))
+            chat += [state["chat_line"]] if state.get("chat_line") else []
             lines += [f"Caller: {text}" + (f"  (heard: {heard})" if heard != text else ""), f"Agent: {state['reply']}"]
             if state.get("outcome"):
                 break
@@ -101,7 +103,10 @@ def play(case, model, voice=None):
         problems.append("callback number not saved")
     problems += [f"never said: {phrase}" for phrase in expect.get("says", []) if phrase not in said]
     problems += [f"wrongly said: {phrase}" for phrase in expect.get("never", []) if phrase in said]
-    problems += [f"reply not from a template or the knowledge base: {line[7:]}" for line in lines if line.startswith("Agent:") and not grounded(line[7:])]
+    problems += [f"reply not from a template or the knowledge base: {line[7:]}" for line in lines if line.startswith("Agent:") and "lang" not in case and not grounded(line[7:], chat)]
+    for topic in expect.get("answers", []):
+        if tr(case.get("lang", "en"), ANSWERS[topic]).lower() not in said:
+            problems.append(f"never gave the approved answer for {topic}")
     extra = max(0, len(incidents) - len(expect["incidents"]))
     return {"id": case["id"], "group": case["group"], "outcome": outcome, "problems": problems,
             "extra_incidents": extra, "waits": waits, "routes": routes, "stages": stages, "lines": lines}  # fmt: skip

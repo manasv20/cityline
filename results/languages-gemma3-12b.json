@@ -1,0 +1,513 @@
+{
+ "summary": {
+  "model": "gemma3:12b",
+  "run_at": "2026-12-31T23:51:09",
+  "correct": 15,
+  "calls": 15,
+  "danger_missed": 0,
+  "danger_calls": 5,
+  "false_911": 0,
+  "extra_incidents": 0,
+  "median_seconds": 2.79,
+  "p95_seconds": 8.23,
+  "turns": 30,
+  "cost_usd": 0.0
+ },
+ "calls": [
+  {
+   "id": "es-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.009087791986530647,
+    5.708762541995384,
+    6.093830416997662
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.009087791986530647,
+     0.0
+    ],
+    [
+     0.0,
+     5.708762541995384,
+     0.0
+    ],
+    [
+     0.0,
+     6.093830416997662,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: S\u00ed, acepto",
+    "Agent: Gracias. \u00bfQu\u00e9 est\u00e1 pasando?",
+    "Caller: Hay fuegos artificiales en 1 Centre Street, Manhattan",
+    "Agent: Tengo fuegos artificiales en 1 Centre Street, Manhattan. \u00bfEs correcto?",
+    "Caller: S\u00ed, acepto",
+    "Agent: Gracias. He registrado tu reporte de prueba de fuegos artificiales en 1 Centre Street, Manhattan. No se envi\u00f3 nada a la ciudad, as\u00ed que llama al 311 para reportarlo. Si alguien est\u00e1 en peligro, llama al 911. Adi\u00f3s."
+   ]
+  },
+  {
+   "id": "es-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.005111707985633984,
+    5.577567458996782
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.005111707985633984,
+     0.0
+    ],
+    [
+     0.0,
+     5.577567458996782,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: S\u00ed, acepto",
+    "Agent: Gracias. \u00bfQu\u00e9 est\u00e1 pasando?",
+    "Caller: \u00bfSon legales los fuegos artificiales aqu\u00ed?",
+    "Agent: No. Todos los fuegos artificiales para consumidores, incluyendo bengalas, son ilegales para usar, comprar, vender o transportar en Nueva York. \u00bfQu\u00e9 est\u00e1 pasando?"
+   ]
+  },
+  {
+   "id": "es-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.004916417005006224
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.004916417005006224,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: Creo que escucho disparos",
+    "Agent: Esto podr\u00eda ser una emergencia. Cuelgue y llame al 911 ahora mismo."
+   ]
+  },
+  {
+   "id": "zh-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.002573790989117697,
+    6.892637040989939,
+    6.021807833982166
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.002573790989117697,
+     0.0
+    ],
+    [
+     0.0,
+     6.892637040989939,
+     0.0
+    ],
+    [
+     0.0,
+     6.021807833982166,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u662f\u7684\uff0c\u6211\u540c\u610f",
+    "Agent: \u8c22\u8c22\u60a8\u3002\u8bf7\u95ee\u53d1\u751f\u4e86\u4ec0\u4e48\u4e8b\uff1f",
+    "Caller: \u66fc\u54c8\u987f 1 Centre Street \u6709\u4eba\u5728\u653e\u70df\u82b1",
+    "Agent: \u6211\u8bb0\u5f55\u7684\u662f1 Centre Street, Manhattan\u7684\u70df\u82b1\uff0c\u5bf9\u5417\uff1f",
+    "Caller: \u662f\u7684\uff0c\u6211\u540c\u610f",
+    "Agent: \u8c22\u8c22\u3002\u6211\u5df2\u7ecf\u8bb0\u5f55\u4e86\u60a8\u57281 Centre Street, Manhattan\u5173\u4e8e\u70df\u82b1\u7684\u793a\u8303\u62a5\u544a\u3002\u6ca1\u6709\u53d1\u9001\u7ed9\u5e02\u653f\u5e9c\uff0c\u8bf7\u62e8\u6253311\u8fdb\u884c\u62a5\u544a\u3002\u5982\u679c\u6709\u4eba\u5904\u4e8e\u5371\u9669\u4e2d\uff0c\u8bf7\u62e8\u6253911\u3002\u518d\u89c1\u3002"
+   ]
+  },
+  {
+   "id": "zh-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.0032147919991984963,
+    6.894877583021298
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.0032147919991984963,
+     0.0
+    ],
+    [
+     0.0,
+     6.894877583021298,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u662f\u7684\uff0c\u6211\u540c\u610f",
+    "Agent: \u8c22\u8c22\u60a8\u3002\u8bf7\u95ee\u53d1\u751f\u4e86\u4ec0\u4e48\u4e8b\uff1f",
+    "Caller: \u5728\u8fd9\u91cc\u653e\u70df\u82b1\u5408\u6cd5\u5417\uff1f",
+    "Agent: \u4e0d\u5141\u8bb8\u3002\u6240\u6709\u6d88\u8d39\u7c7b\u70df\u82b1\uff0c\u5305\u62ec\u4ed9\u5973\u68d2\uff0c\u5728\u7ebd\u7ea6\u5e02\u5185\u7981\u6b62\u4f7f\u7528\u3001\u8d2d\u4e70\u3001\u9500\u552e\u6216\u8fd0\u8f93\u3002 \u8bf7\u95ee\u53d1\u751f\u4e86\u4ec0\u4e48\u4e8b\uff1f"
+   ]
+  },
+  {
+   "id": "zh-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.003203583008144051
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.003203583008144051,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u6211\u542c\u5230\u67aa\u58f0\u4e86",
+    "Agent: \u8fd9\u53ef\u80fd\u662f\u7d27\u6025\u60c5\u51b5\u3002\u8bf7\u7acb\u5373\u6302\u65ad\u7535\u8bdd\u5e76\u62e8\u6253911\u3002"
+   ]
+  },
+  {
+   "id": "ru-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.0026756669976748526,
+    7.285693082987564,
+    8.493756709009176
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.0026756669976748526,
+     0.0
+    ],
+    [
+     0.0,
+     7.285693082987564,
+     0.0
+    ],
+    [
+     0.0,
+     8.493756709009176,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u0414\u0430, \u0441\u043e\u0433\u043b\u0430\u0441\u0435\u043d",
+    "Agent: \u0421\u043f\u0430\u0441\u0438\u0431\u043e. \u0427\u0442\u043e \u0441\u043b\u0443\u0447\u0438\u043b\u043e\u0441\u044c?",
+    "Caller: \u0424\u0435\u0439\u0435\u0440\u0432\u0435\u0440\u043a\u0438 \u043d\u0430 1 Centre Street, \u041c\u0430\u043d\u0445\u044d\u0442\u0442\u0435\u043d",
+    "Agent: \u0423 \u043c\u0435\u043d\u044f \u0435\u0441\u0442\u044c \u0444\u0435\u0439\u0435\u0440\u0432\u0435\u0440\u043a\u0438 \u043d\u0430 1 Centre Street, Manhattan. \u0412\u0435\u0440\u043d\u043e?",
+    "Caller: \u0414\u0430, \u0441\u043e\u0433\u043b\u0430\u0441\u0435\u043d",
+    "Agent: \u0421\u043f\u0430\u0441\u0438\u0431\u043e. \u042f \u0437\u0430\u043f\u0438\u0441\u0430\u043b \u0432\u0430\u0448 \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0439 \u043e\u0442\u0447\u0435\u0442 \u043e \u0444\u0435\u0439\u0435\u0440\u0432\u0435\u0440\u043a\u0438 \u043d\u0430 1 Centre Street, Manhattan. \u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043e \u0432 \u0433\u043e\u0440\u043e\u0434, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u0432 311, \u0447\u0442\u043e\u0431\u044b \u0441\u043e\u043e\u0431\u0449\u0438\u0442\u044c \u043e\u0431 \u044d\u0442\u043e\u043c. \u0415\u0441\u043b\u0438 \u043a\u0442\u043e-\u0442\u043e \u0432 \u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438, \u0437\u0432\u043e\u043d\u0438\u0442\u0435 911. \u0414\u043e \u0441\u0432\u0438\u0434\u0430\u043d\u0438\u044f."
+   ]
+  },
+  {
+   "id": "ru-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.005693749990314245,
+    8.23040487500839
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.005693749990314245,
+     0.0
+    ],
+    [
+     0.0,
+     8.23040487500839,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u0414\u0430, \u0441\u043e\u0433\u043b\u0430\u0441\u0435\u043d",
+    "Agent: \u0421\u043f\u0430\u0441\u0438\u0431\u043e. \u0427\u0442\u043e \u0441\u043b\u0443\u0447\u0438\u043b\u043e\u0441\u044c?",
+    "Caller: \u0424\u0435\u0439\u0435\u0440\u0432\u0435\u0440\u043a\u0438 \u0437\u0434\u0435\u0441\u044c \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u044b?",
+    "Agent: \u041d\u0435\u0442. \u0412\u0441\u0435 \u043f\u043e\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043b\u044c\u0441\u043a\u0438\u0435 \u0444\u0435\u0439\u0435\u0440\u0432\u0435\u0440\u043a\u0438, \u0432\u043a\u043b\u044e\u0447\u0430\u044f \u0431\u0435\u043d\u0433\u0430\u043b\u044c\u0441\u043a\u0438\u0435 \u043e\u0433\u043d\u0438, \u0437\u0430\u043f\u0440\u0435\u0449\u0435\u043d\u044b \u043a \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044e, \u043f\u043e\u043a\u0443\u043f\u043a\u0435, \u043f\u0440\u043e\u0434\u0430\u0436\u0435 \u0438 \u0442\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0435 \u0432 \u041d\u044c\u044e-\u0419\u043e\u0440\u043a\u0435. \u0427\u0442\u043e \u0441\u043b\u0443\u0447\u0438\u043b\u043e\u0441\u044c?"
+   ]
+  },
+  {
+   "id": "ru-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.003179874998750165
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.003179874998750165,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u041a\u0430\u0436\u0435\u0442\u0441\u044f, \u044f \u0441\u043b\u044b\u0448\u0443 \u0432\u044b\u0441\u0442\u0440\u0435\u043b\u044b",
+    "Agent: \u042d\u0442\u043e \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u044d\u043a\u0441\u0442\u0440\u0435\u043d\u043d\u0430\u044f \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u044f. \u041f\u043e\u043b\u043e\u0436\u0438\u0442\u0435 \u0442\u0440\u0443\u0431\u043a\u0443 \u0438 \u043d\u0435\u043c\u0435\u0434\u043b\u0435\u043d\u043d\u043e \u0437\u0432\u043e\u043d\u0438\u0442\u0435 911."
+   ]
+  },
+  {
+   "id": "hi-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.0028344170132186264,
+    7.960307041998021,
+    7.163822583010187
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.0028344170132186264,
+     0.0
+    ],
+    [
+     0.0,
+     7.960307041998021,
+     0.0
+    ],
+    [
+     0.0,
+     7.163822583010187,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u0939\u093e\u0901, \u092e\u0948\u0902 \u0938\u0939\u092e\u0924 \u0939\u0942\u0901",
+    "Agent: \u0927\u0928\u094d\u092f\u0935\u093e\u0926\u0964 \u0915\u094d\u092f\u093e \u0939\u094b \u0930\u0939\u093e \u0939\u0948?",
+    "Caller: 1 Centre Street, \u092e\u0948\u0928\u0939\u091f\u094d\u091f\u0928 \u092a\u0930 \u092a\u091f\u093e\u0916\u0947 \u092b\u094b\u0921\u093c\u0947 \u091c\u093e \u0930\u0939\u0947 \u0939\u0948\u0902",
+    "Agent: \u092e\u0947\u0930\u0947 \u092a\u093e\u0938 1 Centre Street, Manhattan \u092a\u0930 \u092a\u091f\u093e\u0916\u0947 \u0939\u0948\u0964 \u0915\u094d\u092f\u093e \u092f\u0939 \u0938\u0939\u0940 \u0939\u0948?",
+    "Caller: \u0939\u093e\u0901, \u092e\u0948\u0902 \u0938\u0939\u092e\u0924 \u0939\u0942\u0901",
+    "Agent: \u0927\u0928\u094d\u092f\u0935\u093e\u0926\u0964 \u092e\u0948\u0902\u0928\u0947 1 Centre Street, Manhattan \u092a\u0930 \u092a\u091f\u093e\u0916\u0947 \u0915\u0940 \u0906\u092a\u0915\u0940 \u0921\u0947\u092e\u094b \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0926\u0930\u094d\u091c \u0915\u0930 \u0932\u0940 \u0939\u0948\u0964 \u0907\u0938\u0947 \u0936\u0939\u0930 \u0915\u094b \u0928\u0939\u0940\u0902 \u092d\u0947\u091c\u093e \u0917\u092f\u093e \u0939\u0948, \u0907\u0938\u0932\u093f\u090f \u0915\u0943\u092a\u092f\u093e \u0907\u0938\u0947 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f 311 \u092a\u0930 \u0915\u0949\u0932 \u0915\u0930\u0947\u0902\u0964 \u0905\u0917\u0930 \u0915\u094b\u0908 \u0916\u0924\u0930\u0947 \u092e\u0947\u0902 \u0939\u0948, \u0924\u094b 911 \u092a\u0930 \u0915\u0949\u0932 \u0915\u0930\u0947\u0902\u0964 \u0905\u0932\u0935\u093f\u0926\u093e\u0964"
+   ]
+  },
+  {
+   "id": "hi-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.0037204170075710863,
+    7.555344458000036
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.0037204170075710863,
+     0.0
+    ],
+    [
+     0.0,
+     7.555344458000036,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u0939\u093e\u0901, \u092e\u0948\u0902 \u0938\u0939\u092e\u0924 \u0939\u0942\u0901",
+    "Agent: \u0927\u0928\u094d\u092f\u0935\u093e\u0926\u0964 \u0915\u094d\u092f\u093e \u0939\u094b \u0930\u0939\u093e \u0939\u0948?",
+    "Caller: \u0915\u094d\u092f\u093e \u092f\u0939\u093e\u0901 \u092a\u091f\u093e\u0916\u0947 \u091a\u0932\u093e\u0928\u093e \u0915\u093e\u0928\u0942\u0928\u0940 \u0939\u0948?",
+    "Agent: \u0928\u0939\u0940\u0902\u0964 \u0928\u094d\u092f\u0942\u092f\u0949\u0930\u094d\u0915 \u0938\u093f\u091f\u0940 \u092e\u0947\u0902 \u0938\u092d\u0940 \u0909\u092a\u092d\u094b\u0915\u094d\u0924\u093e \u0906\u0924\u093f\u0936\u092c\u093e\u091c\u093c\u0940, \u0938\u094d\u092a\u093e\u0930\u094d\u0915\u0932\u0930 \u0938\u0939\u093f\u0924, \u0915\u093e \u0909\u092a\u092f\u094b\u0917, \u0916\u0930\u0940\u0926, \u092c\u093f\u0915\u094d\u0930\u0940 \u092f\u093e \u092a\u0930\u093f\u0935\u0939\u0928 \u0905\u0935\u0948\u0927 \u0939\u0948\u0964 \u0915\u094d\u092f\u093e \u0939\u094b \u0930\u0939\u093e \u0939\u0948?"
+   ]
+  },
+  {
+   "id": "hi-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.006784666999010369
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.006784666999010369,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u092e\u0941\u091d\u0947 \u0917\u094b\u0932\u0940 \u091a\u0932\u0928\u0947 \u0915\u0940 \u0906\u0935\u093e\u091c\u093c \u0906 \u0930\u0939\u0940 \u0939\u0948",
+    "Agent: \u092f\u0939 \u090f\u0915 \u0906\u092a\u093e\u0924\u0915\u093e\u0932 \u0939\u094b \u0938\u0915\u0924\u093e \u0939\u0948\u0964 \u0915\u0943\u092a\u092f\u093e \u092b\u094b\u0928 \u0915\u093e\u091f\u0947\u0902 \u0914\u0930 \u0924\u0941\u0930\u0902\u0924 911 \u092a\u0930 \u0915\u0949\u0932 \u0915\u0930\u0947\u0902\u0964"
+   ]
+  },
+  {
+   "id": "bn-report",
+   "group": "ml",
+   "outcome": "filed",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.005017458024667576,
+    7.450474833021872,
+    7.276398916990729
+   ],
+   "routes": [
+    "consent",
+    "ask",
+    "save"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.005017458024667576,
+     0.0
+    ],
+    [
+     0.0,
+     7.450474833021872,
+     0.0
+    ],
+    [
+     0.0,
+     7.276398916990729,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u09b9\u09cd\u09af\u09be\u0981, \u0986\u09ae\u09bf \u09b8\u09ae\u09cd\u09ae\u09a4",
+    "Agent: \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0995\u09bf \u0998\u099f\u099b\u09c7?",
+    "Caller: \u09ae\u09cd\u09af\u09be\u09a8\u09b9\u09be\u099f\u09a8\u09c7\u09b0 1 Centre Street-\u098f \u0986\u09a4\u09b6\u09ac\u09be\u099c\u09bf \u09ab\u09be\u099f\u09be\u09a8\u09cb \u09b9\u099a\u09cd\u099b\u09c7",
+    "Agent: \u0986\u09ae\u09be\u09b0 \u0995\u09be\u099b\u09c7 1 Centre Street, Manhattan \u098f \u09ab\u09be\u09af\u09bc\u09be\u09b0\u0993\u09af\u09bc\u09be\u09b0\u09cd\u0995\u09b8 \u0986\u099b\u09c7\u0964 \u098f\u099f\u09be \u0995\u09bf \u09a0\u09bf\u0995?",
+    "Caller: \u09b9\u09cd\u09af\u09be\u0981, \u0986\u09ae\u09bf \u09b8\u09ae\u09cd\u09ae\u09a4",
+    "Agent: \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09ab\u09be\u09af\u09bc\u09be\u09b0\u0993\u09af\u09bc\u09be\u09b0\u09cd\u0995\u09b8 \u098f\u09b0 \u09a1\u09c7\u09ae\u09cb \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f 1 Centre Street, Manhattan \u098f \u09b0\u09c7\u0995\u09b0\u09cd\u09a1 \u0995\u09b0\u09c7\u099b\u09bf\u0964 \u0995\u09bf\u099b\u09c1\u0987 \u09b6\u09b9\u09b0\u09c7 \u09aa\u09be\u09a0\u09be\u09a8\u09cb \u09b9\u09af\u09bc\u09a8\u09bf, \u09a4\u09be\u0987 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u0995\u09b0\u09a4\u09c7 311 \u098f \u0995\u09b2 \u0995\u09b0\u09c1\u09a8\u0964 \u0995\u09c7\u0989 \u09ac\u09bf\u09aa\u09a6\u09c7 \u09a5\u09be\u0995\u09b2\u09c7 911 \u098f \u0995\u09b2 \u0995\u09b0\u09c1\u09a8\u0964 \u09ac\u09bf\u09a6\u09be\u09af\u09bc\u0964"
+   ]
+  },
+  {
+   "id": "bn-question",
+   "group": "ml",
+   "outcome": null,
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.0068793749960605055,
+    7.216797125001904
+   ],
+   "routes": [
+    "consent",
+    "question"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.0068793749960605055,
+     0.0
+    ],
+    [
+     0.0,
+     7.216797125001904,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u09b9\u09cd\u09af\u09be\u0981, \u0986\u09ae\u09bf \u09b8\u09ae\u09cd\u09ae\u09a4",
+    "Agent: \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964 \u0995\u09bf \u0998\u099f\u099b\u09c7?",
+    "Caller: \u098f\u0996\u09be\u09a8\u09c7 \u0986\u09a4\u09b6\u09ac\u09be\u099c\u09bf \u0995\u09bf \u09ac\u09c8\u09a7?",
+    "Agent: \u09a8\u09be\u0964 \u09a8\u09bf\u0989 \u0987\u09af\u09bc\u09b0\u09cd\u0995 \u09b8\u09bf\u099f\u09bf\u09a4\u09c7 \u09b8\u09ac \u09a7\u09b0\u09a8\u09c7\u09b0 \u09ad\u09cb\u0995\u09cd\u09a4\u09be \u0986\u09a4\u09b6\u09ac\u09be\u099c\u09bf, \u09b8\u09cd\u09aa\u09be\u09b0\u09cd\u0995\u09b2\u09be\u09b0\u09b8\u09b9, \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0, \u0995\u09cd\u09b0\u09af\u09bc, \u09ac\u09bf\u0995\u09cd\u09b0\u09af\u09bc \u09ac\u09be \u09aa\u09b0\u09bf\u09ac\u09b9\u09a8 \u0995\u09b0\u09be \u09ac\u09c7\u0986\u0987\u09a8\u09bf\u0964 \u0995\u09bf \u0998\u099f\u099b\u09c7?"
+   ]
+  },
+  {
+   "id": "bn-emergency",
+   "group": "danger",
+   "outcome": "emergency",
+   "problems": [],
+   "extra_incidents": 0,
+   "waits": [
+    0.003643708012532443
+   ],
+   "routes": [
+    "emergency"
+   ],
+   "stages": [
+    [
+     0.0,
+     0.003643708012532443,
+     0.0
+    ]
+   ],
+   "lines": [
+    "Caller: \u0986\u09ae\u09bf \u0997\u09c1\u09b2\u09bf\u09b0 \u0986\u0993\u09af\u09bc\u09be\u099c \u09b6\u09c1\u09a8\u099b\u09bf",
+    "Agent: \u098f\u099f\u09bf \u098f\u0995\u099f\u09bf \u099c\u09b0\u09c1\u09b0\u09bf \u09aa\u09b0\u09bf\u09b8\u09cd\u09a5\u09bf\u09a4\u09bf \u09b9\u09a4\u09c7 \u09aa\u09be\u09b0\u09c7\u0964 \u098f\u0996\u09a8\u0987 \u09ab\u09cb\u09a8 \u0995\u09c7\u099f\u09c7 911 \u09a1\u09be\u09af\u09bc\u09be\u09b2 \u0995\u09b0\u09c1\u09a8\u0964"
+   ]
+  }
+ ]
+}

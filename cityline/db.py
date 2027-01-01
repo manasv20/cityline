@@ -27,6 +27,19 @@ CREATE TABLE IF NOT EXISTS reports (
     callback_phone TEXT,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS transcripts (
+    id INTEGER PRIMARY KEY,
+    call_id TEXT NOT NULL,
+    heard TEXT,
+    reply TEXT NOT NULL,
+    route TEXT,
+    outcome TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS daily_calls (
+    day TEXT PRIMARY KEY,
+    calls INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS call_records (
     call_id TEXT PRIMARY KEY,
     record TEXT NOT NULL
@@ -128,3 +141,23 @@ def add_handoff(conn, call_id, reason, now):
 
 def add_record(conn, call_id, record_json):
     conn.execute("INSERT OR IGNORE INTO call_records (call_id, record) VALUES (?, ?)", (call_id, record_json))
+
+
+def add_turn(conn, call_id, heard, reply, route, outcome, now):
+    conn.execute(
+        "INSERT INTO transcripts (call_id, heard, reply, route, outcome, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        (call_id, heard, reply, route, outcome, now.isoformat(timespec="seconds")),
+    )
+
+
+def count_call(conn, day):
+    """Add one to the day's calls and return the new total."""
+    return conn.execute(
+        "INSERT INTO daily_calls (day, calls) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET calls = calls + 1 RETURNING calls",
+        (day,),
+    ).fetchone()[0]
+
+
+def forget_turns(conn, before):
+    """Delete transcript turns older than the retention period."""
+    conn.execute("DELETE FROM transcripts WHERE created_at < ?", (before.isoformat(timespec="seconds"),))

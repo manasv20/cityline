@@ -70,6 +70,14 @@
   #call { background:#f7b500; color:#0b1f4d; }
   .consent { display:flex; gap:8px; text-align:left; font-size:13px; color:var(--ink); margin-top:14px; cursor:pointer; }
   .consent input { margin:3px 0 0; width:18px; height:18px; flex:none; accent-color:#0b3d91; }
+  /* Phones: get the call button on the first screen, and keep controls big enough to tap. */
+  @media (max-width:760px) {
+    .sky svg { display:none; } .sky header { padding-top:12px; gap:8px; } .sky h1 { font-size:21px; } .sky { padding-bottom:10px; }
+    main { padding:12px; } .phone { padding:14px; } .orb { display:none; } #status { margin-top:0; font-size:19px; }
+    #hint { min-height:0; } #timer { min-height:0; } .consent { margin-top:8px; align-items:center; min-height:44px; }
+    .consent input { width:26px; height:26px; margin:0; } select { font-size:16px; min-height:44px; } .big { margin-top:8px; }
+    .talk-head label { min-height:44px; display:flex; align-items:center; gap:6px; margin:0; } #details { width:22px; height:22px; }
+  }
 </style>
 </head>
 <body data-state="idle">
@@ -88,11 +96,13 @@
     <div id="status" role="status">Noise? Fireworks? Just say it.</div>
     <div id="hint">An AI assistant calls you and asks what's going on.</div>
     <div id="timer"></div>
-    <label class="consent"><input type="checkbox" id="consent"> I agree to talk with an AI, and to my voice being processed and the conversation saved as text.</label>
+    <label class="consent" for="lang">Language <select id="lang"></select></label>
+    <label class="consent"><input type="checkbox" id="consent"> <span id="consent-text">This call is being recorded. I consent to talking to an AI agent.</span></label>
+    <p class="fine">Kreyòl Ayisyen: rele 311.<br>বাংলা: 311 নম্বরে কল করুন।</p>
     <button id="call" class="big" disabled>Call me</button>
     <button id="mute" class="big" aria-pressed="false" hidden>Mute microphone</button>
     <button id="hang" class="big" hidden>Hang up</button>
-    <p class="fine">Your voice goes to speech and AI services, and an address you give is checked with the city's address lookup. You can hang up at any time.</p>
+    <p class="fine">The recording is a written transcript, used to test and improve the assistant. Your voice goes to speech and AI services, and an address you give is checked with the city's address lookup. You can hang up at any time.</p>
   </section>
   <div class="side">
     <section class="card report" aria-live="polite">
@@ -116,9 +126,17 @@
     </section>
   </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js" integrity="sha384-g+JnYDMRw2v8aUuqGfwPsYxX6Zm+G0OyBebeLZJV60vNdvpbiNvrywpMOVpM5j0b" crossorigin="anonymous"></script>
 <script>
 const $ = id => document.getElementById(id);
+// A shared link carries the access code after "#", which browsers don't send to servers or logs.
+let CODE = "";
+const readCode = () => { CODE = new URLSearchParams(location.hash.slice(1)).get("code") || ""; };
+readCode();
+window.addEventListener("hashchange", readCode);  // editing the link doesn't reload the page
+// code -> [name, consent line, call button, yes, no]. The server fills this in.
+const LANGS = /*LANGS*/{};
+const language = () => $("lang").value || "en";
 let call = null;  // the live call; null when hung up
 
 const STATES = {
@@ -132,7 +150,7 @@ const STATES = {
 const OUTCOMES = {
   filed: "✓ Report filed. Thank you.",
   emergency: "Emergency: hang up and call 911 now.",
-  handoff: "Passed to a person.",
+  handoff: "The assistant is handing this call over. Listen for what happens next.",
   ended: "Call finished. No report was filed.",
   error: "Something went wrong. If anyone is in danger, call 911.",
 };
@@ -154,6 +172,8 @@ function chips(lines) {
 
 // Example answers for whatever the agent is likely asking next.
 function suggestions(report = {}) {
+  if (report.needs_consent) return LANGS[language()].slice(3);
+  if (language() !== "en") return [];
   if (report.confirming) return ["Yes, that's right", "No, that's wrong"];
   if (!report.kind) return ["I want to report fireworks", "There's a loud party", "Is there trash pickup tomorrow?"];
   return ["350 5th Avenue, Manhattan", "Are fireworks legal?"];
@@ -181,6 +201,9 @@ function add(kind, text, meta) {
 
 // What the agent worker sends: what it heard, what it replies, and what it has saved.
 function show(message) {
+  fetch("/api/transcript", { method: "POST", headers: { "X-Cityline": "1", "X-Code": CODE }, body: JSON.stringify({ ...message, call_id: call.id }) })
+    .then(response => { if (!response.ok) throw new Error(); })
+    .catch(() => add("event", "This turn could not be saved."));
   if (message.heard !== undefined) add("you", message.heard || "(silence)");
   add("agent", message.reply, message.route ? `step chosen by code: ${message.route}` : "fixed greeting");
   if (message.report) showReport(message.report, message.outcome);
@@ -196,7 +219,7 @@ function say(text) {
 async function dial() {
   if (!window.LivekitClient) return add("event", "Could not load the call library. Check your connection and reload.");
   const { Room, RoomEvent } = LivekitClient;
-  const mine = call = { room: new Room() };
+  const mine = call = { room: new Room(), id: crypto.randomUUID() };
   const room = mine.room;
   $("call").hidden = true;
   $("hang").hidden = false;
@@ -221,7 +244,7 @@ async function dial() {
   room.on(RoomEvent.Disconnected, () => { if (call === mine) end("Call ended"); });
 
   try {
-    const response = await fetch("/api/call", { method: "POST", headers: { "X-Cityline": "1", "X-Consent": "ai-voice" }, signal: AbortSignal.timeout(15000) });
+    const response = await fetch("/api/call", { method: "POST", headers: { "X-Cityline": "1", "X-Consent": "ai-voice", "X-Code": CODE, "X-Lang": language() }, signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error(await response.text());
     const { url, token } = await response.json();
     if (call !== mine) return;
@@ -272,6 +295,13 @@ function muted(on) {
 }
 
 $("call").onclick = dial;
+for (const [code, words] of Object.entries(LANGS)) $("lang").append(new Option(words[0], code));
+$("lang").onchange = () => {
+  $("consent-text").textContent = LANGS[language()][1];
+  $("call").textContent = LANGS[language()][2];
+  $("consent").checked = false;  // consent is given again, in the language now shown
+  $("call").disabled = true;
+};
 $("consent").onchange = event => { $("call").disabled = !event.target.checked; };
 $("mute").onclick = async () => {
   const on = $("mute").getAttribute("aria-pressed") !== "true";

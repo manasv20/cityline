@@ -21,8 +21,8 @@ def lk(*args):
     return subprocess.run(["lk", *args], capture_output=True, text=True, check=True, timeout=30).stdout.strip()
 
 
-def new_call():
-    token = lk("token", "create", "--join", "--room", f"call-{uuid.uuid4()}", "--identity", "caller",
+def new_call(lang="en"):
+    token = lk("token", "create", "--join", "--room", f"call-{lang}-{uuid.uuid4()}", "--identity", "caller",
                "--agent", web.AGENT_NAME, "--valid-for", "10m", "--token-only").splitlines()[-1]  # fmt: skip
     return {"url": os.environ["LIVEKIT_PUBLIC_URL"], "token": token}
 

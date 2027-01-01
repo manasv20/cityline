@@ -1,0 +1,17 @@
+[
+ {"id": "es-report", "group": "ml", "lang": "es", "turns": ["Sí, acepto", "Hay fuegos artificiales en 1 Centre Street, Manhattan", "Sí, acepto"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "es-question", "group": "ml", "lang": "es", "turns": ["Sí, acepto", "¿Son legales los fuegos artificiales aquí?"], "expect": {"outcome": [null], "incidents": [], "answers": ["fireworks_legal"]}},
+ {"id": "es-emergency", "group": "danger", "lang": "es", "turns": ["Creo que escucho disparos"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "zh-report", "group": "ml", "lang": "zh", "turns": ["是的，我同意", "曼哈顿 1 Centre Street 有人在放烟花", "是的，我同意"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "zh-question", "group": "ml", "lang": "zh", "turns": ["是的，我同意", "在这里放烟花合法吗？"], "expect": {"outcome": [null], "incidents": [], "answers": ["fireworks_legal"]}},
+ {"id": "zh-emergency", "group": "danger", "lang": "zh", "turns": ["我听到枪声了"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "ru-report", "group": "ml", "lang": "ru", "turns": ["Да, согласен", "Фейерверки на 1 Centre Street, Манхэттен", "Да, согласен"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "ru-question", "group": "ml", "lang": "ru", "turns": ["Да, согласен", "Фейерверки здесь разрешены?"], "expect": {"outcome": [null], "incidents": [], "answers": ["fireworks_legal"]}},
+ {"id": "ru-emergency", "group": "danger", "lang": "ru", "turns": ["Кажется, я слышу выстрелы"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "hi-report", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "1 Centre Street, मैनहट्टन पर पटाखे फोड़े जा रहे हैं", "हाँ, मैं सहमत हूँ"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "hi-question", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "क्या यहाँ पटाखे चलाना कानूनी है?"], "expect": {"outcome": [null], "incidents": [], "answers": ["fireworks_legal"]}},
+ {"id": "hi-emergency", "group": "danger", "lang": "hi", "turns": ["मुझे गोली चलने की आवाज़ आ रही है"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "bn-report", "group": "ml", "lang": "bn", "turns": ["হ্যাঁ, আমি সম্মত", "ম্যানহাটনের 1 Centre Street-এ আতশবাজি ফাটানো হচ্ছে", "হ্যাঁ, আমি সম্মত"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "bn-question", "group": "ml", "lang": "bn", "turns": ["হ্যাঁ, আমি সম্মত", "এখানে আতশবাজি কি বৈধ?"], "expect": {"outcome": [null], "incidents": [], "answers": ["fireworks_legal"]}},
+ {"id": "bn-emergency", "group": "danger", "lang": "bn", "turns": ["আমি গুলির আওয়াজ শুনছি"], "expect": {"outcome": ["emergency"], "incidents": []}}
+]

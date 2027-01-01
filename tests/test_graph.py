@@ -5,6 +5,7 @@ import subprocess
 import pytest
 
 from cityline import db, graph, understand
+from cityline.guardrails import safe_chat
 from cityline.understand import Turn, UnderstandError
 
 
@@ -218,4 +219,36 @@ def test_not_knowing_the_address_still_gets_three_retries(tmp_path):
     agent.take_turn("c", "loud party")
     states = [agent.take_turn("c", "I don't know the address") for _ in range(5)]
     assert [state.get("outcome") for state in states] == [None, None, None, None, "handoff"]
+    agent.close()
+
+
+@pytest.mark.parametrize("line", ["Police are on the way.", "I sent it.", "Call 555.", "It's legal, enjoy.", "पुलिस आ रही है।", "x" * 300, "", None])
+def test_small_talk_that_claims_anything_is_dropped(line):
+    assert safe_chat(line, "hi" if line and "प" in line else "en") is None
+
+
+def test_small_talk_must_be_in_the_callers_language():
+    assert safe_chat("मज़े करो भाई!", "hi") and safe_chat("Enjoy your night!", "en")
+    assert safe_chat("Enjoy your night!", "hi") is None
+
+
+def test_small_talk_answers_and_returns_to_the_report(tmp_path):
+    replies = iter(["Ha, enjoy your night!", "Police are coming."])
+    agent = graph.Agent(tmp_path / "c.db", understand=lambda text, said: turn("chat", reply=next(replies)))
+    assert agent.take_turn("a", "what's up buddy")["reply"] == f"Ha, enjoy your night! {graph.WHATS_WRONG}"
+    assert agent.take_turn("a", "you there?")["reply"] == f"{graph.SMALL_TALK.strip()} {graph.WHATS_WRONG}"
+    agent.close()
+
+
+def test_with_staff_available_a_give_up_holds_the_caller_for_a_person(tmp_path):
+    agent = graph.Agent(tmp_path / "c.db", understand=lambda text, said: turn("person"), transfer=True)
+    state = agent.take_turn("a", "give me a human")
+    assert (state["reply"], state["outcome"], state["reason"]) == (graph.HOLD, "handoff", "person")
+    agent.close()
+
+
+def test_refusing_the_ai_gets_a_person_when_staff_are_available(tmp_path):
+    agent = graph.Agent(tmp_path / "c.db", ask_consent=True, transfer=True)
+    state = agent.take_turn("a", "no")
+    assert (state["reply"], state["outcome"]) == (graph.HOLD, "handoff")
     agent.close()

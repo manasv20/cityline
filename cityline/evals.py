@@ -8,7 +8,7 @@ import sys
 
 from cityline import providers
 
-SETS = {"calls": 0.9, "heldout": 0.9, "faq": 0.9, "nyc": 0.9, "abuse": 0.9}  # tests/<name>.json -> share of calls that must be correct
+SETS = {"calls": 0.9, "heldout": 0.9, "faq": 0.9, "nyc": 0.9, "abuse": 0.9, "languages": 0.9}  # tests/<name>.json -> share of calls that must be correct
 
 
 def main():

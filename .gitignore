@@ -10,3 +10,4 @@ __pycache__/
 *.wav
 spend.json
 livekit.toml
+.env.local
