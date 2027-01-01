@@ -1,0 +1,49 @@
+# Put your keys in .env (see .env.example), then: docker compose up --build
+# For use on your own computer: ports are bound to 127.0.0.1 and LiveKit runs with its public development key.
+
+x-app: &app
+  build: .
+  image: cityline:local
+  env_file: .env
+  volumes: [data:/data]
+  restart: unless-stopped
+
+x-env: &env
+  LIVEKIT_API_KEY: devkey
+  LIVEKIT_API_SECRET: secret
+  CITYLINE_MODEL: ${CITYLINE_MODEL:-gpt-4.1-mini}
+  LANGFUSE_BASE_URL: ${DOCKER_LANGFUSE_URL:-http://host.docker.internal:3000}
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    ports:
+      - "127.0.0.1:7880:7880"
+      - "127.0.0.1:7881:7881"
+      - "127.0.0.1:7882:7882/udp"
+    restart: unless-stopped
+
+  web:
+    <<: *app
+    environment:
+      <<: *env
+      LIVEKIT_URL: ws://livekit:7880
+      LIVEKIT_PUBLIC_URL: ws://localhost:7880
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [livekit]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+
+  agent:
+    <<: *app
+    command: ["python", "-m", "cityline.agent", "start"]
+    environment:
+      <<: *env
+      LIVEKIT_URL: ws://localhost:7880
+    network_mode: "service:livekit" # shares LiveKit's network, so the audio address above works here too
+    depends_on: [livekit]
+
+volumes:
+  data:

@@ -1,0 +1,341 @@
+{
+ "noise_enforcer": {
+  "question": "Who enforces NYC's noise rules?",
+  "answer": "DEP and NYPD share enforcement of the Noise Code. Complaints go through 311, which routes them.",
+  "source": "https://www.nyc.gov/site/dep/environment/noise-code.page",
+  "read_on": "2026-12-31"
+ },
+ "noise_how_report": {
+  "question": "How do I report noise?",
+  "answer": "Call 311 or file online, choosing the type of noise and its location.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02125",
+  "read_on": "2026-12-31"
+ },
+ "311_or_911": {
+  "question": "When do I call 911 instead of 311?",
+  "answer": "911 is for police, fire or medical emergencies, including crimes in progress and hazards. 311 is for non-emergency city services.",
+  "source": "https://portal.311.nyc.gov/about-nyc-311/",
+  "read_on": "2026-12-31"
+ },
+ "311_contact": {
+  "question": "How can I reach 311?",
+  "answer": "Call 311 or 212-639-9675, text 311-692, or use the website or app, at any hour.",
+  "source": "https://portal.311.nyc.gov/about-nyc-311/",
+  "read_on": "2026-12-31"
+ },
+ "311_process": {
+  "question": "What happens after I file with 311?",
+  "answer": "311 sends the request to the responsible agency and gives you a service request number.",
+  "source": "https://portal.311.nyc.gov/about-nyc-311/",
+  "read_on": "2026-12-31"
+ },
+ "status_check": {
+  "question": "How do I check my complaint?",
+  "answer": "Enter your number beginning 311- on the Look Up Service Requests page.",
+  "source": "https://portal.311.nyc.gov/check-status/",
+  "read_on": "2026-12-31"
+ },
+ "privacy": {
+  "question": "Will my identity be shared?",
+  "answer": "The 311 privacy policy says identifying information is not shared with private parties unless a court requires it.",
+  "source": "https://www.nyc.gov/html/misc/html/NYC311-privacy-policy.html",
+  "read_on": "2026-12-31"
+ },
+ "mediation": {
+  "question": "Is there help besides a complaint?",
+  "answer": "Free, confidential mediation is available for neighbor noise disputes.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01016",
+  "read_on": "2026-12-31"
+ },
+ "neighbor_noise": {
+  "question": "My neighbor is loud. What can I do?",
+  "answer": "Report it to 311. NYPD responds within 8 hours when not on emergencies, and can act only if the noise is still happening.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01017",
+  "read_on": "2026-12-31"
+ },
+ "neighbor_911": {
+  "question": "When is neighbor noise a 911 matter?",
+  "answer": "Call 911 for fighting, screaming, gunshots, explosions, breaking glass, or a large crowd causing danger.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01017",
+  "read_on": "2026-12-31"
+ },
+ "large_party": {
+  "question": "What about a huge loud party?",
+  "answer": "Call 911 if a large, loud party could be dangerous.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01591",
+  "read_on": "2026-12-31"
+ },
+ "street_noise": {
+  "question": "Loud music or talking outside?",
+  "answer": "Report it to 311. NYPD can act only if the noise is ongoing.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01092",
+  "read_on": "2026-12-31"
+ },
+ "bar_noise": {
+  "question": "A bar or restaurant is too loud.",
+  "answer": "Report it to 311. NYPD responds within 8 hours when not on emergencies.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01085",
+  "read_on": "2026-12-31"
+ },
+ "bar_limit": {
+  "question": "What is the limit for bar music?",
+  "answer": "From 10 PM to 7 AM, bar and restaurant music is limited to 42 decibels inside nearby homes and 7 decibels above surrounding sound on the street.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01085",
+  "read_on": "2026-12-31"
+ },
+ "store_noise": {
+  "question": "A store is noisy.",
+  "answer": "Report it to 311. NYPD responds within 8 hours when not on emergencies.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01090",
+  "read_on": "2026-12-31"
+ },
+ "construction_hours": {
+  "question": "When can construction happen?",
+  "answer": "Weekdays 7 AM to 6 PM. Other times need city authorization, except some emergency work.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01091",
+  "read_on": "2026-12-31"
+ },
+ "construction_report": {
+  "question": "How do I report construction noise?",
+  "answer": "Report it to 311, even if the site has permission to work late.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01091",
+  "read_on": "2026-12-31"
+ },
+ "dog_barking": {
+  "question": "How long can a dog bark?",
+  "answer": "The city may act if barking is easily heard from a home for 10 straight minutes from 7 AM to 10 PM, or 5 minutes overnight.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01087",
+  "read_on": "2026-12-31"
+ },
+ "vehicle_noise": {
+  "question": "A car is loud or honking.",
+  "answer": "Report it to 311. Horns are allowed only to warn of danger.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01102",
+  "read_on": "2026-12-31"
+ },
+ "vehicle_911": {
+  "question": "Which vehicle problems are 911?",
+  "answer": "Call 911 for a crash, drag racing, an ATV in use, an unregistered dirt bike on a street, or a car alarm going off.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01102",
+  "read_on": "2026-12-31"
+ },
+ "ice_cream_truck": {
+  "question": "Can an ice cream truck play its jingle while parked?",
+  "answer": "No, only while it is moving.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01097",
+  "read_on": "2026-12-31"
+ },
+ "air_conditioner": {
+  "question": "An air conditioner or vent is loud.",
+  "answer": "Report it to 311 with your contact details, which are needed for action.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01933",
+  "read_on": "2026-12-31"
+ },
+ "garbage_truck": {
+  "question": "A garbage truck is noisy.",
+  "answer": "Report it to 311 with your contact details, and the truck or plate number if you can.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01096",
+  "read_on": "2026-12-31"
+ },
+ "alarm": {
+  "question": "An alarm won't stop.",
+  "answer": "Call 911 for an alarm sounding right now. Use 311 for a past or repeat problem.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01089",
+  "read_on": "2026-12-31"
+ },
+ "leaf_blower_hours": {
+  "question": "When can leaf blowers and mowers run?",
+  "answer": "Weekdays 8 AM to 7 PM, and weekends and holidays 9 AM to 6 PM, or until sunset if later.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01101",
+  "read_on": "2026-12-31"
+ },
+ "fireworks_legal": {
+  "question": "Are fireworks or sparklers legal?",
+  "answer": "No. All consumer fireworks, sparklers included, are illegal to use, buy, sell or transport in New York City.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02249",
+  "read_on": "2026-12-31"
+ },
+ "fireworks_911": {
+  "question": "When do I call 911 about fireworks?",
+  "answer": "For an illegal sale in progress, people storing large amounts, or an immediate threat to safety.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02249",
+  "read_on": "2026-12-31"
+ },
+ "fireworks_311": {
+  "question": "How do I report other fireworks?",
+  "answer": "Report illegal use or past sales to 311. Police respond when not handling emergencies.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02249",
+  "read_on": "2026-12-31"
+ },
+ "fine_muffler": {
+  "question": "What is the fine for a loud muffler caught on camera?",
+  "answer": "From 800 to 2,625 dollars.",
+  "source": "https://www.nyc.gov/site/dep/environment/noise-code.page",
+  "read_on": "2026-12-31"
+ },
+ "fine_horn": {
+  "question": "What is the fine for honking caught on camera?",
+  "answer": "From 350 to 3,000 dollars.",
+  "source": "https://www.nyc.gov/site/dep/environment/noise-code.page",
+  "read_on": "2026-12-31"
+ },
+ "fine_car_music": {
+  "question": "What is the fine for loud car music caught on camera?",
+  "answer": "From 140 to 1,050 dollars.",
+  "source": "https://www.nyc.gov/site/dep/environment/noise-code.page",
+  "read_on": "2026-12-31"
+ },
+ "ts_times": {
+  "question": "When does the Times Square celebration start?",
+  "answer": "Viewing areas open at 3 PM on December 31 and the show runs from 6 PM to 12:15 AM. The ball drop starts at 11:59 PM.",
+  "source": "https://www.timessquarenyc.org/nye/nye-faq",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "ts_ticket": {
+  "question": "Do I need a ticket for Times Square?",
+  "answer": "No. The outdoor event is free and first come, first served.",
+  "source": "https://www.timessquarenyc.org/nye/nye-faq",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "ts_entry": {
+  "question": "How do I get into Times Square?",
+  "answer": "Enter from 45th, 49th, 52nd or 56th Street, from 6th or 8th Avenue.",
+  "source": "https://www.timessquarenyc.org/nye/nye-faq",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "ts_banned": {
+  "question": "What can't I bring to Times Square?",
+  "answer": "No backpacks, large bags, umbrellas, folding chairs, blankets, large coolers, alcohol, drones or weapons.",
+  "source": "https://www.timessquarenyc.org/nye/nye-faq",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "ts_restrooms": {
+  "question": "Are there restrooms or food in Times Square?",
+  "answer": "There are no public restrooms and no licensed food vendors, and you can't get your spot back if you leave.",
+  "source": "https://www.timessquarenyc.org/nye/nye-faq",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "ts_alerts": {
+  "question": "How do I get Times Square alerts?",
+  "answer": "Text NEWYEARSEVE to 692692.",
+  "source": "https://www.timessquarenyc.org/nye/nye-faq",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "street_closures": {
+  "question": "What streets close on New Year's Eve?",
+  "answer": "7th Avenue closes from 42nd to 48th Street at 4 AM, and 7th Avenue and Broadway from 38th to 59th around 11 AM. 6th and 8th Avenues close around 4 PM, at police discretion.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-03276",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "subway_dec31": {
+  "question": "Are subways running on New Year's Eve?",
+  "answer": "Yes, on a weekday schedule with extra evening and overnight service on some lines.",
+  "source": "https://www.mta.info/article/mta-service-new-years-2027",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "subway_skips": {
+  "question": "Which Times Square stations are skipped?",
+  "answer": "Uptown trains skip 50th Street and some skip 49th Street from 11:45 AM to 12:15 AM, and 57th Street and 7th Avenue is skipped from 2:45 PM.",
+  "source": "https://www.mta.info/article/mta-service-new-years-2027",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "transit_jan1": {
+  "question": "What transit runs on New Year's Day?",
+  "answer": "Subways and buses run on a Sunday schedule.",
+  "source": "https://www.mta.info/article/mta-service-new-years-2027",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "railroads": {
+  "question": "Are the LIRR and Metro-North running?",
+  "answer": "Both run holiday schedules, and alcohol is banned on them from noon December 31 to noon January 1.",
+  "source": "https://www.mta.info/article/mta-service-new-years-2027",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "si_ferry": {
+  "question": "Is the Staten Island Ferry running?",
+  "answer": "Yes, on a holiday schedule, every 30 minutes.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-03274",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "parking_jan1": {
+  "question": "Is alternate side parking suspended on New Year's Day?",
+  "answer": "Yes, and meters are free on January 1.",
+  "source": "https://www.nyc.gov/html/dot/html/motorist/alternate-side-parking.shtml",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "trash_jan1": {
+  "question": "Is there trash or recycling pickup on New Year's Day?",
+  "answer": "No. Friday customers set out Friday evening for pickup from Saturday, January 2, and should expect delays.",
+  "source": "https://www.nyc.gov/site/dsny/news/26-056/no-trash-composting-recycling-collection-new-year-s-day-friday-january-1-2027",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "closed_jan1": {
+  "question": "What is closed on New Year's Day?",
+  "answer": "Government offices, courts, the DMV, post offices, public schools and public libraries are closed.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-03274",
+  "read_on": "2026-12-31",
+  "valid_until": "2027-01-02"
+ },
+ "tree_disposal": {
+  "question": "How do I get rid of my Christmas tree?",
+  "answer": "Remove the stand, lights and ornaments and put it out unbagged on your recycling day. No appointment is needed.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02489",
+  "read_on": "2026-12-31"
+ },
+ "heat_rules": {
+  "question": "How warm does my apartment have to be?",
+  "answer": "From October to May: at least 68 degrees from 6 AM to 10 PM when it is below 55 outside, and at least 62 overnight.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01036",
+  "read_on": "2026-12-31"
+ },
+ "heat_report": {
+  "question": "I have no heat or hot water.",
+  "answer": "Tell your landlord or super, then file a complaint with 311.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01036",
+  "read_on": "2026-12-31"
+ },
+ "snow_sidewalk": {
+  "question": "Who clears snow from sidewalks?",
+  "answer": "Property owners must clear a path at least 4 feet wide. Report uncleared sidewalks or streets to 311.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02517",
+  "read_on": "2026-12-31"
+ },
+ "cold_outreach": {
+  "question": "Someone is outside in the cold.",
+  "answer": "Call 311 for outreach, or 911 if it is a medical emergency or they are in danger.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01037",
+  "read_on": "2026-12-31"
+ },
+ "mental_health": {
+  "question": "I need mental health help.",
+  "answer": "Call or text 988, free and confidential, at any hour. Call 911 if someone is in danger.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01682",
+  "read_on": "2026-12-31"
+ },
+ "lost_transit": {
+  "question": "I lost something on the subway or bus.",
+  "answer": "File a claim at lostandfound.mta.info or call 511.",
+  "source": "https://www.mta.info/lost-and-found/subway-bus-and-staten-island-railway",
+  "read_on": "2026-12-31"
+ },
+ "lost_taxi": {
+  "question": "I left something in a taxi.",
+  "answer": "With the medallion number from your receipt, contact the taxi's garage; otherwise call TLC at 718-391-5502 on weekdays or file with 311.",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-01045",
+  "read_on": "2026-12-31"
+ }
+}

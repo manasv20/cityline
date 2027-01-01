@@ -1,0 +1,9 @@
+#!/bin/bash
+# Runs stale memory check after every commit so Claude gets warned at session start.
+
+REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+STALE_SCRIPT="$REPO_ROOT/.claude/scripts/stale-check.sh"
+
+if [ -f "$STALE_SCRIPT" ]; then
+    bash "$STALE_SCRIPT"
+fi

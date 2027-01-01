@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakemont non-emergency line (simulated)</title>
+<style>
+  :root { --ink:#14213d; --mute:#5d6782; --line:#e3e7f0; --bg:#eef1f7; --card:#fff; --accent:#2b59c3; --go:#127a41; --stop:#c22a2a; --level:0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; max-width:1040px; margin:0 auto; padding:18px 20px 0; }
+  h1 { font-size:20px; margin:0; } header small { display:block; color:var(--mute); font-size:13px; }
+  .sos { background:#fdecec; color:#8f1d1d; border-radius:999px; padding:6px 14px; font-size:14px; font-weight:600; }
+  main { display:grid; grid-template-columns:340px 1fr; gap:18px; max-width:1040px; margin:0 auto; padding:18px 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; }
+  .phone { display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 20px; }
+  .orb { width:132px; height:132px; border-radius:50%; display:grid; place-items:center; font-size:46px; background:#e6ebf6;
+         box-shadow:0 0 0 calc(var(--level) * 34px) rgba(18,122,65,.18); transition:box-shadow .1s, background .3s; }
+  [data-state=ringing] .orb { background:#fff1cc; animation:ring 1.6s infinite; }
+  [data-state=speaking] .orb { background:#dbe6ff; animation:pulse 1.1s ease-in-out infinite; }
+  [data-state=listening] .orb { background:#d6f2e1; }
+  [data-state=thinking] .orb { background:#ece6fb; animation:pulse .7s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform:scale(1.06); } }
+  @keyframes ring { 0%,40%,100% { transform:rotate(0); } 10%,30% { transform:rotate(-9deg); } 20% { transform:rotate(9deg); } }
+  @media (prefers-reduced-motion: reduce) { .orb { animation:none !important; } }
+  #status { font-size:21px; font-weight:700; margin-top:22px; }
+  #hint { color:var(--mute); min-height:48px; margin-top:4px; font-size:15px; }
+  #timer { font-variant-numeric:tabular-nums; color:var(--mute); min-height:24px; }
+  button { font:inherit; cursor:pointer; border:0; }
+  button:focus-visible, input:focus-visible { outline:3px solid #8fb0ff; outline-offset:2px; }
+  .big { width:100%; border-radius:999px; padding:15px; color:#fff; font-weight:700; font-size:17px; margin-top:14px; }
+  #mute { background:#e6ebf6; color:var(--ink); } #mute[aria-pressed=true] { background:#5d6782; color:#fff; }
+  #call { background:var(--go); } #hang { background:var(--stop); }
+  .fine { font-size:12px; color:var(--mute); margin:16px 0 0; }
+  [hidden] { display:none !important; }
+  .side { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .report { padding:16px 18px; }
+  .report h2, .talk h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+  .steps { display:flex; gap:6px; margin-bottom:12px; }
+  .steps span { flex:1; border-top:4px solid var(--line); padding-top:5px; font-size:13px; color:var(--mute); }
+  .steps span.done { border-color:var(--go); color:var(--ink); font-weight:600; }
+  dl { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0; }
+  dt { font-size:12px; color:var(--mute); } dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+  #outcome { margin-top:12px; border-radius:10px; padding:10px 12px; font-weight:600; background:#e3f5ea; color:#0d5a30; }
+  #outcome.emergency { background:var(--stop); color:#fff; font-size:18px; }
+  #outcome.handoff { background:#fff1cc; color:#6b4a00; }
+  .talk { padding:16px 18px; display:flex; flex-direction:column; flex:1; }
+  .talk-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .talk-head label { font-size:13px; color:var(--mute); margin-bottom:8px; }
+  #log { height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:4px; }
+  .msg { max-width:82%; padding:9px 13px; border-radius:14px; background:#eef1f7; align-self:flex-start; border-bottom-left-radius:4px; }
+  .you { align-self:flex-end; background:var(--accent); color:#fff; border-radius:14px 14px 4px 14px; }
+  .event { align-self:center; background:none; color:var(--mute); font-size:13px; max-width:100%; text-align:center; }
+  .empty { margin:auto; color:var(--mute); text-align:center; max-width:280px; }
+  .meta { display:none; font-size:12px; opacity:.7; margin-top:3px; }
+  .details .meta { display:block; }
+  .msg.record { max-width:100%; align-self:stretch; font:12px/1.4 ui-monospace,monospace; white-space:pre-wrap; }
+  #chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px; }
+  #chips button { background:#fff; border:1px solid #c8d0e3; color:var(--ink); border-radius:999px; padding:6px 12px; font-size:14px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; min-width:0; font:inherit; padding:10px 14px; border:1px solid #c8d0e3; border-radius:12px; }
+  #send { background:var(--accent); color:#fff; border-radius:12px; padding:0 18px; font-weight:600; }
+  :disabled { opacity:.4; cursor:default; }
+  @media (max-width:760px) { main { grid-template-columns:1fr; } .phone { padding:18px; } .orb { width:96px; height:96px; font-size:34px; } }
+</style>
+</head>
+<body data-state="idle">
+<header>
+  <div><h1>Lakemont non-emergency line</h1><small>Simulated call to a made-up city. No real phone call is placed.</small></div>
+  <div class="sos">In danger? Call 911</div>
+</header>
+<main>
+  <section class="card phone">
+    <div class="orb" aria-hidden="true">📞</div>
+    <div id="status" role="status">Don't fill in the form. Just say it.</div>
+    <div id="hint">Press the button. An AI agent calls you and asks what's going on.</div>
+    <div id="timer"></div>
+    <button id="call" class="big">Call me</button>
+    <button id="mute" class="big" aria-pressed="false" hidden>Mute microphone</button>
+    <button id="hang" class="big" hidden>Hang up</button>
+    <p class="fine">You are talking to an AI, about a made-up city. It uses your microphone, sends your voice to speech services and keeps a record of the call.</p>
+  </section>
+  <div class="side">
+    <section class="card report" aria-live="polite">
+      <h2>Your report</h2>
+      <div class="steps"><span id="s-kind">Type</span><span id="s-street">Address</span><span id="s-confirm">Confirm</span><span id="s-filed">Filed</span></div>
+      <dl>
+        <div><dt>Type</dt><dd id="r-kind">-</dd></div>
+        <div><dt>Address</dt><dd id="r-street">-</dd></div>
+        <div><dt>Callback (optional)</dt><dd id="r-phone">-</dd></div>
+      </dl>
+      <div id="outcome" hidden></div>
+    </section>
+    <section class="card talk">
+      <div class="talk-head"><h2>Conversation</h2><label><input type="checkbox" id="details"> Show how it works</label></div>
+      <div id="log" aria-live="polite"><div class="empty">The conversation will appear here.</div></div>
+      <div id="chips"></div>
+      <form id="typed">
+        <input type="text" id="line" aria-label="Type what you would say" placeholder="Or type your answer" autocomplete="off" disabled>
+        <button id="send" disabled>Send</button>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let call = null;  // the live call; null when hung up
+
+const STATES = {
+  idle: ["Don't fill in the form. Just say it.", "Press the button. An AI agent calls you and asks what's going on."],
+  ringing: ["Ringing…", "Allow the microphone if your browser asks."],
+  speaking: ["Agent is speaking", "You can interrupt."],
+  listening: ["Listening: your turn", "Just talk. You can also type."],
+  thinking: ["One moment…", "Working out what you said."],
+  ended: ["Call ended", "Press Call me to start again."],
+};
+const OUTCOMES = {
+  filed: "✓ Report filed. Thank you.",
+  emergency: "Emergency: hang up and call 911 now.",
+  handoff: "Passed to a person.",
+  ended: "Call finished. No report was filed.",
+  error: "Something went wrong. If anyone is in danger, call 911.",
+};
+
+function setState(name) {
+  document.body.dataset.state = name;
+  [$("status").textContent, $("hint").textContent] = STATES[name];
+}
+
+function level(value) { document.body.style.setProperty("--level", value); }
+
+function chips(lines) {
+  $("chips").replaceChildren(...lines.map(text => {
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+    button.onclick = () => say(text);
+    return button;
+  }));
+}
+
+// Example answers for whatever the agent is likely asking next.
+function suggestions(report = {}) {
+  if (report.confirming) return ["Yes, that's right", "No, that's wrong"];
+  if (!report.kind) return ["I want to report fireworks", "There's a loud party", "I want to talk to a person"];
+  return ["14 Alder Street", "What are the fireworks rules?"];
+}
+
+function showReport(report = {}, outcome) {
+  $("r-kind").textContent = report.kind || "-";
+  $("r-street").textContent = report.street || "-";
+  $("r-phone").textContent = report.phone || "-";
+  const done = { kind: report.kind, street: report.street, confirm: outcome === "filed", filed: outcome === "filed" };
+  for (const [name, value] of Object.entries(done)) $("s-" + name).className = value ? "done" : "";
+  $("outcome").hidden = !outcome;
+  $("outcome").className = outcome || "";
+  $("outcome").textContent = OUTCOMES[outcome] || "";
+}
+
+function add(kind, text, meta) {
+  const el = document.createElement("div");
+  el.className = "msg " + kind;
+  el.textContent = text;
+  if (meta) el.append(Object.assign(document.createElement("span"), { className: "meta", textContent: meta }));
+  $("log").append(el);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+// What the agent worker sends: what it heard, what it replies, and what it has saved.
+function show(message) {
+  if (message.heard !== undefined) add("you", message.heard || "(silence)");
+  add("agent", message.reply, message.route ? `step chosen by code: ${message.route}` : "fixed greeting");
+  if (message.report) showReport(message.report, message.outcome);
+  if (message.record) add("record meta", JSON.stringify(message.record, null, 2));
+  chips(message.outcome ? [] : suggestions(message.report));
+}
+
+function say(text) {
+  call?.room.localParticipant.publishData(new TextEncoder().encode(text), { reliable: true, topic: "typed" })
+    .catch(() => add("event", "That didn't get through. Please try again."));
+}
+
+async function dial() {
+  if (!window.LivekitClient) return add("event", "Could not load the call library. Check your connection and reload.");
+  const { Room, RoomEvent } = LivekitClient;
+  const mine = call = { room: new Room() };
+  const room = mine.room;
+  $("call").hidden = true;
+  $("hang").hidden = false;
+  $("log").replaceChildren();
+  $("timer").textContent = "";
+  muted(false);
+  showReport();
+  setState("ringing");
+
+  room.on(RoomEvent.TrackSubscribed, track => { if (track.kind === "audio") document.body.append(track.attach()); });
+  room.on(RoomEvent.TrackUnsubscribed, track => track.detach().forEach(el => el.remove()));
+  room.on(RoomEvent.ParticipantAttributesChanged, (_, participant) => {
+    const state = participant.attributes["lk.agent.state"];
+    if (call === mine && ["listening", "thinking", "speaking"].includes(state)) setState(state);
+  });
+  room.on(RoomEvent.DataReceived, (data, participant, kind, topic) => {
+    if (call === mine && topic === "call") show(JSON.parse(new TextDecoder().decode(data)));
+  });
+  room.on(RoomEvent.ActiveSpeakersChanged, () => level(Math.min(1, room.localParticipant.audioLevel * 3)));
+  room.on(RoomEvent.Reconnecting, () => add("event", "Connection lost. Reconnecting…"));
+  room.on(RoomEvent.Reconnected, () => add("event", "Reconnected."));
+  room.on(RoomEvent.Disconnected, () => { if (call === mine) end("Call ended"); });
+
+  try {
+    const response = await fetch("/api/call", { method: "POST", headers: { "X-Cityline": "1" }, signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error(await response.text());
+    const { url, token } = await response.json();
+    if (call !== mine) return;
+    await room.connect(url, token);
+    if (call !== mine) return room.disconnect();
+    await room.startAudio();
+    add("event", "Call placed");
+    try {
+      await room.localParticipant.setMicrophoneEnabled(true);
+      $("mute").hidden = false;
+    } catch {
+      add("event", "No microphone access. You can still type or tap a suggestion.");
+    }
+    if (call !== mine) return;
+    $("line").disabled = $("send").disabled = false;
+    mine.since = Date.now();
+    mine.clock = setInterval(() => {
+      const s = Math.floor((Date.now() - mine.since) / 1000);
+      $("timer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }, 500);
+    mine.noAnswer = setTimeout(() => {
+      if (call === mine && !$("log").querySelector(".agent")) end("The agent did not answer. Please try again.");
+    }, 20000);
+  } catch (error) {
+    if (call === mine) end(`Call failed: ${error.message}`);
+  }
+}
+
+function end(why) {
+  const mine = call;
+  if (!mine) return;
+  call = null;
+  clearInterval(mine.clock);
+  clearTimeout(mine.noAnswer);
+  mine.room.disconnect();
+  add("event", why);
+  setState("ended");
+  chips([]);
+  level(0);
+  $("line").disabled = $("send").disabled = true;
+  $("call").hidden = false;
+  $("hang").hidden = $("mute").hidden = true;
+}
+
+function muted(on) {
+  $("mute").setAttribute("aria-pressed", on);
+  $("mute").textContent = on ? "Unmute microphone" : "Mute microphone";
+}
+
+$("call").onclick = dial;
+$("mute").onclick = async () => {
+  const on = $("mute").getAttribute("aria-pressed") !== "true";
+  await call?.room.localParticipant.setMicrophoneEnabled(!on);
+  muted(on);
+};
+$("hang").onclick = () => end("You hung up");
+$("details").onchange = event => $("log").classList.toggle("details", event.target.checked);
+$("typed").onsubmit = event => {
+  event.preventDefault();
+  const line = $("line").value.trim();
+  if (!line || !call) return;
+  $("line").value = "";
+  say(line);
+};
+</script>
+</body>
+</html>

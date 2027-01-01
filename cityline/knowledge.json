@@ -1,0 +1,34 @@
+{
+ "fireworks_rules": {
+  "answer": "Personal fireworks aren't allowed in Lakemont, including on New Year's Eve.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "quiet_hours": {
+  "answer": "Quiet hours start at 1 a.m. on New Year's, and at 10 p.m. on other nights. They end at 7 a.m.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "what_happens_next": {
+  "answer": "Your report goes on the list for city staff to review.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "response_time": {
+  "answer": "I can't say when someone will respond.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "anonymous": {
+  "answer": "You don't have to give your name. A callback number is optional.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "report_status": {
+  "answer": "I can't look up earlier reports, but I can take the details now.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "who_reported": {
+  "answer": "I can't share anything about who made a report.",
+  "source": "Lakemont demo policy (made up)"
+ },
+ "about_this_line": {
+  "answer": "I'm an automated assistant on a demo line for a made-up city. I take noise and fireworks reports.",
+  "source": "Lakemont demo policy (made up)"
+ }
+}
