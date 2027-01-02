@@ -5,7 +5,7 @@
 
 A voice agent for a New York City non-emergency line over New Year's. It takes noise and fireworks reports, answers New Year's questions from sourced notes, says so when it can't help, and sends anything dangerous to 911.
 
-It speaks English, Spanish, Chinese, Russian and Hindi. Haitian Creole and Bengali are not offered, because voice tests failed; the page says to call 311. In Chinese, spoken questions work but a spoken report lost the house number in testing.
+It speaks English, Spanish, Chinese, Russian and Hindi. Haitian Creole and Bengali are not offered, because voice tests failed; the page says to call 311. A phone call offers English or Hindi. In Chinese, spoken questions work but a spoken report lost the house number in testing.
 
 ## How it works
 
@@ -17,7 +17,7 @@ browser or phone -> LiveKit -> speech-to-text -> model (what did they mean?) -> 
 
 - **Knowledge base:** `cityline/knowledge.json`. The only facts the agent may state, each with its source. The notes were collected on December 31, 2026 and may be out of date. Holiday entries expire.
 - **Guardrails:** danger words, input and call length limits, a second model must agree before an answer is given, and nothing is saved before the caller says yes. Three retries before a call ends.
-- **Consent:** the page requires it before a call. The greeting says the call is recorded and asks the caller to agree to talk to an AI agent.
+- **Consent:** the page requires it before a call. On the phone the agent first asks which language you want. The greeting says the call is recorded and asks the caller to agree to talk to an AI agent.
 - **Languages:** fixed sentences are translated ahead of time (`cityline/translations.json`). For Russian, Hindi and Chinese, the caller's words are translated to English before the model reads them.
 - **Addresses:** the NYC Planning [GeoSearch](https://geosearch.planninglabs.nyc/) service. The house number is never guessed, and the borough is always confirmed.
 - **Transcripts:** the web page saves each turn as text (no audio) in the local database, phone numbers masked. The greeting and consent box say so.
@@ -37,7 +37,7 @@ LiveKit Cloud carries the audio while a Mac does the speech and thinking, so no 
 
 ## A phone number
 
-LiveKit Cloud gives each project a free US number (`lk number search`, `lk number purchase`). Route it with a dispatch rule that uses individual rooms with the prefix `call-en-` and names your agent. Phone calls are English only, and transcripts are saved by the agent under a hash, not the caller's number.
+LiveKit Cloud gives each project a free US number (`lk number search`, `lk number purchase`). Route it with a dispatch rule that uses individual rooms with the prefix `call-en-` and names your agent. A phone call starts by asking for English or Hindi: say the language, or press 1 or 2. Transcripts are saved by the agent under a hash, not the caller's number.
 
 ## Run with Docker
 
@@ -92,13 +92,17 @@ Local models only (Gemma 3 12B through Ollama, January 1, 2027):
 
 | Set | Correct |
 |---|---|
-| Typed text, practice, addresses, questions, abuse and languages (tuned on; without Bengali) | 76/76 |
-| Typed text, held-out (expectations updated for the New York change) | 24/25 (22/25 before fixes that also covered two of these calls) |
-| Spoken, computer voices, Whisper (tuned on) | 17/17 |
+| Typed: practice, addresses, questions, abuse and languages, including Bengali (tuned on) | 79/79 |
+| Typed: held-out | 24/25 (22/25 on its first run, before fixes) |
+| Typed: Hindi (tuned on) | 16/16 |
+| **Real voice, English** (one speaker) | 10/10 calls, about 96% of words heard right |
+| **Real voice, Hindi** (one speaker) | 9/9 calls, about 70% of words heard right |
 
-No emergency was missed. The spoken set scored 13/17 before fixes made after seeing its failures. Median reply in the spoken run was 7.5 s. These sets are small, and the fixes were written for their failures, so the full marks show no known failures, not accuracy on new callers. Run it with `uv run python -m cityline.local_speech_eval`.
+No emergency was missed and no call was wrongly sent to 911. These sets are small, and many fixes were written for their failures, so full marks show no known failures, not accuracy on new callers.
 
-**Spoken addresses are weaker.** Over synthetic speech, clean or with party noise and fireworks, 3 of 5 New York address calls passed before a final spelling fix. "350 Fifth Avenue" is heard as "355th Avenue"; the agent then asks for the number and street separately. No real human voices have been tested.
+**Real voice** means one person reading set sentences into a laptop microphone. The recordings go to speech-to-text and then the call flow, with the language already chosen, so this does not test phone audio, interruptions or the language question. The word count is strict: a spelling or script difference, such as an English word written in Devanagari, counts as a miss. Record your own with `uv run python -m cityline.real_voice record en` (or `hi`), then `score en`.
+
+An earlier run with computer voices scored 17/17 (13/17 before fixes), with a median reply of 7.5 s on the Mac. It has not been rerun since the latest changes: `uv run python -m cityline.local_speech_eval`.
 
 ```bash
 uv run pytest                                          # free logic tests
@@ -108,13 +112,14 @@ uv run python -m cityline.noise_test --approve-cost    # noisy speech (macOS, De
 
 ## Known limits
 
-- The translations and the other languages' word lists (yes, no, danger) were written by AI and **not checked by a native speaker**. Each language has only three test calls.
-- Speech tests used computer voices. Bengali is translated but switched off.
+- The translations and the other languages' word lists (yes, no, danger) were written by AI and **not checked by a native speaker**. Spanish, Chinese, Russian and Bengali have only three typed test calls each.
+- Real human speech has been tested only in English and Hindi, from one speaker. Mixed Hindi and English is not yet tested on real speech. Bengali is translated but switched off.
+- The consent notice is long and can't be interrupted, so a "yes" said while it plays is ignored.
 - Reports reach no one. This must not replace city staff.
 - Transcript text is deleted after `CITYLINE_KEEP_DAYS` (30), when the next turn is saved. Reports and call records are kept.
 - No login, no shared database, and cloud records are lost when the agent restarts.
 - On one Mac with Gemma 3 12B, replies queue: about four callers at once is the limit. In a load test, some of six or more simultaneous replies took longer than the agent's 25-second cutoff.
-- The phone number is English only. Outbound AI calls need the called person's consent.
+- The phone line offers English and Hindi only. Outbound AI calls need the called person's consent.
 - Optional Langfuse tracing sends caller words to Langfuse, with phone numbers masked.
 
 ## License
