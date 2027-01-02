@@ -421,6 +421,20 @@ def test_a_second_report_in_the_same_call_is_saved_too(tmp_path):
     assert last["outcome"] == "filed" and agent.conn.execute("SELECT count(*) FROM reports").fetchone()[0] == 2
 
 
+@pytest.mark.parametrize("said", ["No, we are gold.", "No, we're good.", "We're good, thank you.", "I'm all set.", "नहीं, ठीक है"])
+def test_a_loose_no_after_anything_else_ends_the_call(tmp_path, said):
+    # From a real call: "No, we are good" was heard as "gold", taken for small talk, and the line stayed open.
+    agent = follow_up_agent(tmp_path, FIREWORKS, turn("chat"))
+    *_, done = [agent.take_turn("c", words) for words in ("fireworks", "yes", said)]
+    assert done["outcome"] == "filed"
+
+
+def test_a_no_followed_by_a_question_is_still_answered(tmp_path):
+    agent = follow_up_agent(tmp_path, FIREWORKS, turn("question", topic="fireworks_legal"))
+    *_, after = [agent.take_turn("c", words) for words in ("fireworks", "yes", "No, but are fireworks legal?")]
+    assert after.get("outcome") is None
+
+
 @pytest.mark.parametrize("ending", ["", "hang up"])
 def test_silence_or_hanging_up_after_a_report_still_records_it_as_filed(tmp_path, ending):
     agent = follow_up_agent(tmp_path, FIREWORKS)

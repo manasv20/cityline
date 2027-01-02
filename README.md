@@ -29,6 +29,8 @@ Set `CITYLINE_STAFF_CODE` for both the agent and the web page, then open `/staff
 
 ## Run on local models (macOS)
 
+**Setting up your own copy? Follow [SETUP.md](SETUP.md).**
+
 Speech-to-text (Whisper), the AI model and the voices run on your computer. Run a LiveKit dev server, then the agent and web page with `CITYLINE_MODEL=gemma3:12b CITYLINE_TRANSLATE_MODEL=gemma3:12b CITYLINE_STT=whisper CITYLINE_TTS=say` and Ollama running. Address lookup still goes to NYC GeoSearch. Replies take several seconds; see the spoken results below.
 
 ## Public link, models on your Mac

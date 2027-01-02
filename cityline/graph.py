@@ -70,7 +70,8 @@ CONFIRMED = re.compile(
 # A whole reply that is only yes or no. It answers the read-back without waiting seconds for the model.
 BARE_YES = re.compile(rf"(\W*(yes|yeah|yep|correct|that's (right|correct)|{i18n.YES}))+\W*", re.IGNORECASE)
 BARE_NO = re.compile(rf"(\W*(no|nope|{i18n.NO}))+\W*", re.IGNORECASE)
-NOTHING_MORE = re.compile(rf"\W*(no+|nope|nah|no,? thanks?( you)?|no,? that'?s (all|it)(,? thank(s| you))?|nothing( else)?(,? thank(s| you))?|{i18n.NOTHING_MORE}|{i18n.NO})\W*", re.IGNORECASE)
+NOTHING_MORE = re.compile(rf"\W*(no+|nope|nah|no,? thanks?( you)?|no,? that'?s (all|it)(,? thank(s| you))?|nothing( else)?(,? thank(s| you))?|(we'?re|we are|i'?m|i am) (all )?(good|set|done|fine)(,? thank(s| you))?|{i18n.NOTHING_MORE}|{i18n.NO})\W*", re.IGNORECASE)
+STARTS_NO = re.compile(rf"\W*(no|nope|nah|{i18n.NO})(?=\W|$)", re.IGNORECASE)
 # More than a bare "no", so it can't be an answer to anything: code ends the call, with no model to mistake it for chat.
 GOODBYE_PHRASE = re.compile(rf"(\W*(no,? that'?s (all|it)|धन्यवाद|{i18n.NOTHING_MORE}))+\W*", re.IGNORECASE)
 DONT_KNOW = re.compile(rf"\b(don'?t|do not) (know|have)\b|\bnot sure\b|\bno idea\b|\bno (house )?number\b|{i18n.DONT_KNOW}", re.IGNORECASE)
@@ -312,6 +313,10 @@ class Agent:
             return think | {"route": "goodbye"}
         if turn.intent == "person":
             return think | {"route": "handoff", "reason": turn.intent}
+        # "Anything else?" "No, we're good": with nothing new in it, a reply that starts with no is a goodbye.
+        idle = state.get("filed") and not (state.get("kind") or state.get("address_id"))
+        if idle and turn.intent in ("chat", "no") and not (turn.kind or turn.address) and STARTS_NO.match(text):
+            return think | {"route": "goodbye"}
         if turn.intent == "chat" and not (turn.address or turn.phone):
             chats = state.get("chats", 0) + 1
             if chats > MAX_CHATS:
