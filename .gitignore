@@ -12,3 +12,4 @@ spend.json
 livekit.toml
 .env.local
 PHONE_NUMBER.txt
+recordings/

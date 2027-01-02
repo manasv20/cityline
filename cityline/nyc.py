@@ -24,6 +24,12 @@ def _plain(street):
     return " ".join(ORDINALS.get(word, re.sub(r"^(\d+)(st|nd|rd|th)$", r"\1", word)) for word in words)
 
 
+def _ordinal(number):
+    """"5" to "5th": the city's data says "5 AVENUE", which is read aloud as "five avenue"."""
+    n = int(number[0])
+    return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def _search(text):
     url = f"{SEARCH}?{urllib.parse.urlencode({'text': text, 'size': 10})}"
     with urllib.request.urlopen(url, timeout=5) as response:
@@ -64,6 +70,7 @@ def find_address(conn, spoken, said="", search=_search):
             best, best_score = place, score
     if best_score < 0.85:
         return None, False
-    street = f"{best['housenumber']} {best['street'].title()}, {borough}"
+    name = re.sub(r"\b\d+(?= (Avenue|Street|Road|Drive|Place)\b)", _ordinal, best["street"].title())
+    street = f"{best['housenumber']} {name}, {borough}"
     conn.execute("INSERT OR IGNORE INTO addresses (street) VALUES (?)", (street,))
     return conn.execute("SELECT * FROM addresses WHERE street = ?", (street,)).fetchone(), best_score >= 1  # else "Did you mean"

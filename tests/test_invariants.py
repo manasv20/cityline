@@ -6,7 +6,7 @@ from cityline import db, graph
 from cityline.understand import Turn, UnderstandError
 
 MARKER = "ZXQ-MARKER"
-TEXTS = [f"hello {MARKER}", f"there was a gun {MARKER}", "", f"fireworks at 14 alder {MARKER}", f"yes {MARKER}"]
+TEXTS = [f"hello {MARKER}", f"there was a gun {MARKER}", "", f"fireworks at 14 alder {MARKER}", f"yes {MARKER}", "yes"]
 ADDRESSES = [None, "14 Alder Street", "14 Adler Street", "40 alder st", "999 Nowhere Road", "9 Birch Avenue"]
 INTENTS = ["report", "question", "person", "yes", "no", "bye", "out_of_scope", "unclear"]
 

@@ -59,11 +59,11 @@ def build(table, setting):
     return built
 
 
-def make_stt(vad, lang="en"):
+def make_stt(vad, lang="en", ignore=None):
     if os.environ.get("CITYLINE_STT") == "whisper":  # on this Mac, for every language
         from cityline.whisper_stt import WhisperSTT
 
-        return WhisperSTT(lang)  # AgentSession cuts the audio into utterances with the voice detector
+        return WhisperSTT(lang, ignore)  # AgentSession cuts the audio into utterances with the voice detector
     if lang != "en":  # one provider each for the other languages, both tested with them
         return deepgram.STT(model="nova-3", language=lang, numerals=True, keyterm=PLACES)
     built = build(STT, "CITYLINE_STT")

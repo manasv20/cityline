@@ -93,7 +93,11 @@
   "I'm an AI, here for noise, fireworks and New Year's questions. ": "Soy una inteligencia artificial, aquí para preguntas sobre ruido, fuegos artificiales y Año Nuevo. ",
   "I'll get a person for you. Please stay on the line.": "Le pondré con una persona. Por favor, no cuelgue.",
   "A person is on the line now. Go ahead.": "Ya hay una persona en la línea. Adelante.",
-  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "Lo siento, no hay nadie libre ahora. Llame al 311. Si alguien está en peligro, llame al 911."
+  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "Lo siento, no hay nadie libre ahora. Llame al 311. Si alguien está en peligro, llame al 911.",
+  "Got it.": "Entendido.",
+  "Is there anything else I can help you with?": "¿Puedo ayudarle en algo más?",
+  "Thanks. I've recorded your demo report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "Gracias. He registrado tu reporte de prueba de {kind} en {street}. No se envió nada a la ciudad, así que llama al 311 para reportarlo. ¿Puedo ayudarle en algo más?",
+  "Thanks. That's already on the demo list, and I've added your report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "Gracias. Eso ya está en la lista de prueba, y he añadido tu reporte de {kind} en {street}. No se envió nada a la ciudad, así que llama al 311 para reportarlo. ¿Puedo ayudarle en algo más?"
  },
  "zh": {
   "Hello, this is an unofficial New York City demo, not the city or 311. This call is being recorded. If anyone is in danger, call 911. Do you consent to talking to an AI agent? Please say yes or no.": "您好，这是一条非官方的纽约市演示线路，不属于市政府或311服务。此通话将被录音。如果有人处于危险中，请拨打911。您同意与人工智能代理交流吗？请说“是”或“否”。",
@@ -189,7 +193,11 @@
   "I'm an AI, here for noise, fireworks and New Year's questions. ": "我是人工智能，专门为您解答噪音、烟花和新年相关的问题。",
   "I'll get a person for you. Please stay on the line.": "我帮您转接工作人员，请不要挂断。",
   "A person is on the line now. Go ahead.": "工作人员已接听，请讲。",
-  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "抱歉，现在没有工作人员有空。请拨打311。如果有人处于危险中，请拨打911。"
+  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "抱歉，现在没有工作人员有空。请拨打311。如果有人处于危险中，请拨打911。",
+  "Got it.": "好的。",
+  "Is there anything else I can help you with?": "还有什么我可以帮您的吗？",
+  "Thanks. I've recorded your demo report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "谢谢。我已经记录了您在{street}关于{kind}的示范报告。没有发送给市政府，请拨打311进行报告。还有什么我可以帮您的吗？",
+  "Thanks. That's already on the demo list, and I've added your report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "谢谢。这已经在示范列表中，我已添加您在{street}关于{kind}的报告。没有发送给市政府，请拨打311进行报告。还有什么我可以帮您的吗？"
  },
  "ru": {
   "Hello, this is an unofficial New York City demo, not the city or 311. This call is being recorded. If anyone is in danger, call 911. Do you consent to talking to an AI agent? Please say yes or no.": "Здравствуйте, это неофициальная демонстрация Нью-Йорка, не город и не 311. Этот звонок записывается. Если кто-то в опасности, звоните 911. Вы согласны поговорить с AI-агентом? Пожалуйста, скажите да или нет.",
@@ -285,7 +293,11 @@
   "I'm an AI, here for noise, fireworks and New Year's questions. ": "Я искусственный интеллект, готов ответить на вопросы о шуме, фейерверках и Новом годе. ",
   "I'll get a person for you. Please stay on the line.": "Я соединю вас с сотрудником. Пожалуйста, не кладите трубку.",
   "A person is on the line now. Go ahead.": "Сотрудник на линии. Говорите.",
-  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "Извините, сейчас нет свободных сотрудников. Позвоните 311. Если кто-то в опасности, звоните 911."
+  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "Извините, сейчас нет свободных сотрудников. Позвоните 311. Если кто-то в опасности, звоните 911.",
+  "Got it.": "Понятно.",
+  "Is there anything else I can help you with?": "Могу ли я помочь чем-то ещё?",
+  "Thanks. I've recorded your demo report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "Спасибо. Я записал ваш демонстрационный отчет о {kind} на {street}. Ничего не отправлено в город, поэтому позвоните в 311, чтобы сообщить об этом. Могу ли я помочь чем-то ещё?",
+  "Thanks. That's already on the demo list, and I've added your report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "Спасибо. Это уже в демонстрационном списке, и я добавил ваш отчет о {kind} на {street}. Ничего не отправлено в город, поэтому позвоните в 311, чтобы сообщить об этом. Могу ли я помочь чем-то ещё?"
  },
  "hi": {
   "Hello, this is an unofficial New York City demo, not the city or 311. This call is being recorded. If anyone is in danger, call 911. Do you consent to talking to an AI agent? Please say yes or no.": "नमस्ते, यह एक अनौपचारिक न्यू यॉर्क सिटी डेमो है, यह शहर या 311 नहीं है। यह कॉल रिकॉर्ड की जा रही है। यदि कोई खतरे में है, तो 911 पर कॉल करें। क्या आप एक AI एजेंट से बात करने के लिए सहमत हैं? कृपया हाँ या नहीं कहें।",
@@ -381,7 +393,11 @@
   "I'm an AI, here for noise, fireworks and New Year's questions. ": "मैं एक AI हूँ, जो शोर, आतिशबाजी और नए साल के सवालों के लिए यहाँ हूँ। ",
   "I'll get a person for you. Please stay on the line.": "मैं आपको किसी व्यक्ति से जोड़ता हूँ। कृपया लाइन पर बने रहें।",
   "A person is on the line now. Go ahead.": "अब एक व्यक्ति लाइन पर है। बोलिए।",
-  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "क्षमा करें, अभी कोई उपलब्ध नहीं है। कृपया 311 पर कॉल करें। अगर कोई खतरे में है, तो 911 पर कॉल करें।"
+  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "क्षमा करें, अभी कोई उपलब्ध नहीं है। कृपया 311 पर कॉल करें। अगर कोई खतरे में है, तो 911 पर कॉल करें।",
+  "Got it.": "ठीक है।",
+  "Is there anything else I can help you with?": "क्या मैं आपकी और कोई मदद कर सकता हूँ?",
+  "Thanks. I've recorded your demo report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "धन्यवाद। मैंने {street} पर {kind} की आपकी डेमो रिपोर्ट दर्ज कर ली है। इसे शहर को नहीं भेजा गया है, इसलिए कृपया इसे रिपोर्ट करने के लिए 311 पर कॉल करें। क्या मैं आपकी और कोई मदद कर सकता हूँ?",
+  "Thanks. That's already on the demo list, and I've added your report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "धन्यवाद। यह पहले से ही डेमो सूची में है, और मैंने {street} पर {kind} की आपकी रिपोर्ट जोड़ दी है। इसे शहर को नहीं भेजा गया है, इसलिए कृपया इसे रिपोर्ट करने के लिए 311 पर कॉल करें। क्या मैं आपकी और कोई मदद कर सकता हूँ?"
  },
  "bn": {
   "Hello, this is an unofficial New York City demo, not the city or 311. This call is being recorded. If anyone is in danger, call 911. Do you consent to talking to an AI agent? Please say yes or no.": "হ্যালো, এটি একটি আনঅফিশিয়াল নিউ ইয়র্ক সিটি ডেমো, শহর বা 311 নয়। এই কলটি রেকর্ড করা হচ্ছে। যদি কেউ বিপদে থাকে, তাহলে 911 ডায়াল করুন। আপনি কি একটি AI এজেন্টের সাথে কথা বলার সম্মতি দিচ্ছেন? অনুগ্রহ করে হ্যাঁ বা না বলুন।",
@@ -477,6 +493,10 @@
   "I'm an AI, here for noise, fireworks and New Year's questions. ": "আমি একটি AI, এখানে আছি শব্দ, আতশবাজি এবং নতুন বছরের প্রশ্নের জন্য। ",
   "I'll get a person for you. Please stay on the line.": "আমি আপনাকে একজন কর্মীর সাথে যুক্ত করছি। অনুগ্রহ করে লাইনে থাকুন।",
   "A person is on the line now. Go ahead.": "এখন একজন কর্মী লাইনে আছেন। বলুন।",
-  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "দুঃখিত, এখন কেউ খালি নেই। অনুগ্রহ করে 311 নম্বরে কল করুন। কেউ বিপদে থাকলে 911 নম্বরে কল করুন।"
+  "Sorry, nobody is free right now. Please call 311. If anyone is in danger, call 911.": "দুঃখিত, এখন কেউ খালি নেই। অনুগ্রহ করে 311 নম্বরে কল করুন। কেউ বিপদে থাকলে 911 নম্বরে কল করুন।",
+  "Got it.": "বুঝেছি।",
+  "Is there anything else I can help you with?": "আমি কি আপনাকে আর কোনোভাবে সাহায্য করতে পারি?",
+  "Thanks. I've recorded your demo report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "ধন্যবাদ। আমি আপনার {kind} এর ডেমো রিপোর্ট {street} এ রেকর্ড করেছি। কিছুই শহরে পাঠানো হয়নি, তাই রিপোর্ট করতে 311 এ কল করুন। আমি কি আপনাকে আর কোনোভাবে সাহায্য করতে পারি?",
+  "Thanks. That's already on the demo list, and I've added your report of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. Is there anything else I can help you with?": "ধন্যবাদ। এটি ইতিমধ্যে ডেমো তালিকায় আছে, এবং আমি আপনার {kind} এর রিপোর্ট {street} এ যোগ করেছি। কিছুই শহরে পাঠানো হয়নি, তাই রিপোর্ট করতে 311 এ কল করুন। আমি কি আপনাকে আর কোনোভাবে সাহায্য করতে পারি?"
  }
 }

@@ -19,7 +19,7 @@ def test_asks_for_the_borough(tmp_path):
 
 def test_picks_the_right_borough_and_street(tmp_path):
     row, _ = find(tmp_path, "350 Fifth Avenue", "350 fifth avenue in Manhattan")
-    assert row["street"] == "350 5 Avenue, Manhattan"
+    assert row["street"] == "350 5th Avenue, Manhattan"
 
 
 def test_never_guesses_the_house_number(tmp_path):

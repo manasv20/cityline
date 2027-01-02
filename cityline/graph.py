@@ -29,7 +29,12 @@ CONSENT_GREETING = (
 CONSENT_AGAIN = "I just need a yes or a no. Is it okay to record this call and talk with me, an AI?"
 SMALL_TALK = "I'm an AI, here for noise, fireworks and New Year's questions. "
 NO_CONSENT = "Understood, I'll end the call now. You can reach the city by calling 311. In an emergency, call 911."
-AGREED = re.compile(rf"\W*((yes|yeah|yep|yup|sure|ok|okay|i (do|consent|agree)|that's fine|go ahead)\b(?!.*\b(not|don't)\b)|{i18n.YES}).*", re.IGNORECASE)
+# The whole reply has to be agreement: "okay, wait, what is this?" starts with yes and is not consent.
+AGREEING = (
+    r"yes|yeah|yep|yup|sure|ok|okay|absolutely|of course|certainly|i do|i am|i consent|i agree|that's fine|that is fine|fine by me|"
+    r"go ahead|no problem|please|thank you|ठीक है|जी हाँ|जी हां|मैं सहमत हूँ|मैं सहमत हूं|是的|我同意|конечно|আমি সম্মত|"
+)
+AGREED = re.compile(rf"(\W*({AGREEING}{i18n.YES}))+\W*", re.IGNORECASE)
 REFUSED = re.compile(rf"\b(no|nope|nah|not|don't|do not|stop)\b|{i18n.NO}", re.IGNORECASE)
 DIAL_GREETING = "Hello, " + _NOTICE
 EMERGENCY = "This may be an emergency. Hang up and call 911 right now."
@@ -54,7 +59,20 @@ CANT_HELP = "Sorry, I can't help with that. For other city matters, call 311. "
 MAX_TRIES = 4  # three retries, then stop
 MAX_CHATS = 4  # after this much small talk, treat more as not understood
 HOUSE_NUMBER = re.compile(r"\d+(-\d+)?[a-z]?\s", re.IGNORECASE)  # "350 5th Ave", not "42nd and 5th"
-NOTHING_MORE = re.compile(rf"\W*(no+|nope|nah|no thanks?( you)?|no that'?s (all|it)|nothing( else)?|{i18n.NOTHING_MORE}|{i18n.NO})\W*", re.IGNORECASE)
+# "Hindi" said in either language, or anything at all in Hindi
+SAID_HINDI = re.compile(r"[\u0900-\u097f]|\b(hindi|hindhi|hinglish)\b", re.IGNORECASE)
+# A report is saved only when the whole reply agrees. The model's "yes" alone isn't enough: it gave one for "I'm sorry".
+CONFIRMED = re.compile(
+    rf"(\W*(yes|yeah|yep|yup|sure|ok|okay|correct|right|exactly|that's (right|correct|it)|that is (right|correct)|"
+    rf"it is|please do|please|go ahead|that works|absolutely|of course|thank you|thanks|सही है|सही|जी हाँ|जी हां|{i18n.YES}))+\W*",
+    re.IGNORECASE,
+)
+# A whole reply that is only yes or no. It answers the read-back without waiting seconds for the model.
+BARE_YES = re.compile(rf"(\W*(yes|yeah|yep|correct|that's (right|correct)|{i18n.YES}))+\W*", re.IGNORECASE)
+BARE_NO = re.compile(rf"(\W*(no|nope|{i18n.NO}))+\W*", re.IGNORECASE)
+NOTHING_MORE = re.compile(rf"\W*(no+|nope|nah|no,? thanks?( you)?|no,? that'?s (all|it)(,? thank(s| you))?|nothing( else)?(,? thank(s| you))?|{i18n.NOTHING_MORE}|{i18n.NO})\W*", re.IGNORECASE)
+# More than a bare "no", so it can't be an answer to anything: code ends the call, with no model to mistake it for chat.
+GOODBYE_PHRASE = re.compile(rf"(\W*(no,? that'?s (all|it)|धन्यवाद|{i18n.NOTHING_MORE}))+\W*", re.IGNORECASE)
 DONT_KNOW = re.compile(rf"\b(don'?t|do not) (know|have)\b|\bnot sure\b|\bno idea\b|\bno (house )?number\b|{i18n.DONT_KNOW}", re.IGNORECASE)
 # Words a caller uses for each kind. Needed only to change a kind already recorded.
 KIND_WORDS = {
@@ -64,6 +82,7 @@ KIND_WORDS = {
 
 
 WHATS_WRONG = "What's going on?"
+FILLER = "Got it."  # said by the voice agent while the model is still thinking
 THANKS_WHATS_WRONG = "Thank you. What's going on?"
 ASK_LANDMARK = "What are the nearest cross streets or a landmark, and which borough?"
 ASK_BOROUGH = "Which borough is that in?"
@@ -80,12 +99,25 @@ SPOT = "the spot you described in {borough}"
 _AFTER = " of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
 FILED = "Thanks. I've recorded your demo report" + _AFTER
 ALREADY_FILED = "Thanks. That's already on the demo list, and I've added your report" + _AFTER
+ANYTHING_ELSE = "Is there anything else I can help you with?"
+# Used when the caller is kept on the line after a report (follow_up=True)
+_MORE = " of {kind} at {street}. Nothing was sent to the city, so call 311 to report it. " + ANYTHING_ELSE
+FILED_MORE = "Thanks. I've recorded your demo report" + _MORE
+ALREADY_FILED_MORE = "Thanks. That's already on the demo list, and I've added your report" + _MORE
 SENTENCES = [  # everything that gets translated, apart from the knowledge base
     CONSENT_GREETING, CONSENT_QUESTION, CONSENT_AGAIN, SMALL_TALK, NO_CONSENT, EMERGENCY, HANDOFF, NO_PERSON, GIVE_UP, UNAVAILABLE, GOODBYE, CALL_OVER,
-    NO_ANSWER, NUMBER_APART, CANT_HELP, WHATS_WRONG, THANKS_WHATS_WRONG, ASK_LANDMARK, ASK_BOROUGH, ASK_ADDRESS, CONFIRM,
+    NO_ANSWER, FILLER, NUMBER_APART, CANT_HELP, WHATS_WRONG, THANKS_WHATS_WRONG, ASK_LANDMARK, ASK_BOROUGH, ASK_ADDRESS, CONFIRM,
     CONFIRM_PHONE, DID_YOU_MEAN, DID_YOU_MEAN_PHONE, NOT_FOUND, NO_FULL_NUMBER, START_OVER, DIDNT_CATCH, SPOT, FILED,
-    ALREADY_FILED, HOLD, JOINED, NOBODY, "noise", "fireworks",
+    ALREADY_FILED, ANYTHING_ELSE, FILED_MORE, ALREADY_FILED_MORE, HOLD, JOINED, NOBODY, "noise", "fireworks",
 ]  # fmt: skip
+
+
+# A reply that is only an address, borough included. Code reads it at once, with no wait for the model.
+PLAIN_ADDRESS = re.compile(
+    r"\W*(?:(?:the address is|address is|it'?s|i'?m at|at)\s+)?"
+    r"(\d+(?:-\d+)?(?:st|nd|rd|th)?\s+(?:[\w' ]+?\s+)?(?:avenue|street|road|drive|place|boulevard),?\s*(?:manhattan|brooklyn|queens|bronx|staten island))\W*",
+    re.IGNORECASE,
+)
 
 
 class State(TypedDict, total=False):
@@ -116,6 +148,9 @@ class State(TypedDict, total=False):
     chats: int
     chat_line: str | None  # the model-written sentence in this reply, if any
     pending_address: str | None  # waiting to hear the borough
+    filed: dict  # the last report saved on this call
+    picking: bool  # this turn answered the language question
+    reports: int
     landmark_wanted: bool  # no house number, so we asked for cross streets or a landmark
     location: str | None  # that description, unverified
 
@@ -151,8 +186,12 @@ def pick_route(state):
 
 
 class Agent:
-    def __init__(self, path, understand=understand, now=datetime.now, find_address=nyc.find_address, check=None, ask_consent=False, transfer=False):
+    def __init__(self, path, understand=understand, now=datetime.now, find_address=nyc.find_address, check=None, ask_consent=False, transfer=False, judge_consent=None, follow_up=False, detect_hindi=False):
+        self.detect_hindi = detect_hindi  # a phone line: no language was chosen, so the first Hindi words choose it
+        self.follow_up = follow_up  # after a report, ask if there's anything else instead of ending the call
         self.transfer = transfer  # give-ups keep the caller on the line for a person
+        self.judge_consent = judge_consent  # reads an answer that is neither a plain yes nor a plain no
+        self.chosen = {}  # call id -> the language picked on the keypad
         self.ask_consent = ask_consent  # the voice agent asks; scripted tests start after the yes
         self.check = check  # a second opinion on which approved answer fits; both must agree
         self.find_address = find_address
@@ -163,7 +202,7 @@ class Agent:
         self.saver_conn = sqlite3.connect(path, check_same_thread=False)
         steps = {
             "emergency": lambda state: {"reply": said(state, EMERGENCY), "outcome": "emergency"},
-            "goodbye": lambda state: {"reply": said(state, GOODBYE), "outcome": "ended"},
+            "goodbye": lambda state: {"reply": said(state, GOODBYE), "outcome": "filed" if state.get("filed") else "ended"},
             "handoff": self.handoff,
             "ask": self.ask,
             "question": self.question,
@@ -185,6 +224,9 @@ class Agent:
         self.conn.close()
         self.saver_conn.close()
 
+    def choose_language(self, call_id, lang):
+        self.chosen[call_id] = lang
+
     def take_turn(self, call_id, text, greeting=GREETING, lang="en"):
         """Handle one thing the caller said. Returns the call's state, including `reply` and `outcome`."""
         config = {"configurable": {"thread_id": call_id, "call_id": call_id}, "callbacks": trace.callbacks(), "run_name": "run-call-flow"}
@@ -193,6 +235,13 @@ class Agent:
             return {"reply": tr(saved.get("lang", "en"), CALL_OVER), "outcome": "ended"}
         text = i18n.english_boroughs(clean(text))[:MAX_INPUT_CHARS]
         turn = {"text": text, "prefix": "", "chat_line": None, "think_seconds": 0.0, "turns": saved.get("turns", 0) + 1, "lang": saved.get("lang", lang)}
+        if not saved.get("consented"):
+            turn["lang"] = self.chosen.get(call_id, turn["lang"])
+        # On the phone the agent has just asked "which language?", so the first answer picks it: never a yes to consent.
+        picking = self.detect_hindi and not saved and call_id not in self.chosen
+        turn["picking"] = picking
+        if picking:
+            turn["lang"] = "hi" if SAID_HINDI.search(text) else "en"
         if not saved:
             turn["agent_said"] = tr(lang, greeting)  # what the agent opened with, for the model to read
         state = self.graph.invoke(turn, config)
@@ -203,6 +252,8 @@ class Agent:
 
     def record(self, call_id, outcome, state):
         """Save the call's structured result once, and return it."""
+        if state.get("filed") and outcome in ("filed", "abandoned"):  # a report was made, whatever happened after it
+            outcome, state = "filed", {**state, **state["filed"]}
         result = records.build(call_id, outcome, state, self.now())
         db.add_record(self.conn, call_id, result.model_dump_json())
         return result.model_dump()
@@ -221,6 +272,11 @@ class Agent:
             return {"route": "emergency"}
         if self.ask_consent and not state.get("consented"):  # nothing goes to the model before the yes
             return self.consent(state, text)
+        if state.get("filed") and not (state.get("kind") or state.get("address_id")):  # we asked "anything else?"
+            if not text or NOTHING_MORE.fullmatch(text) or GOODBYE_PHRASE.fullmatch(text):
+                return {"route": "goodbye"}
+            if BARE_YES.fullmatch(text):
+                return {"route": "ask", "misses": 0, "prefix": ""}
         if not text:
             return self.missed(state)
         if state.get("turns", 0) > MAX_TURNS:
@@ -228,6 +284,17 @@ class Agent:
         # The answer to "which borough?" needs no model, which can take a bare "Manhattan" for a question.
         if state.get("pending_address") and nyc.BOROUGHS.search(text) and not BOROUGH_FILLER.sub("", nyc.BOROUGHS.sub("", text)):
             return self.route(state, Turn(intent="report", kind=None, address=None, phone=None, topic=None, danger=False))
+
+        bare = "yes" if BARE_YES.fullmatch(text) else "no" if BARE_NO.fullmatch(text) else None
+        if state.get("confirming") and bare:
+            return self.route(state, Turn(intent=bare, kind=None, address=None, phone=None, topic=None, danger=False))
+
+        if GOODBYE_PHRASE.fullmatch(text) and not (state.get("kind") or state.get("address_id")) and text.strip(" .!।") != "धन्यवाद":
+            return {"route": "goodbye"}
+
+        plain = PLAIN_ADDRESS.fullmatch(text)
+        if plain and state.get("kind") and not state.get("address_id"):
+            return self.route(state, Turn(intent="report", kind=None, address=plain[1], phone=None, topic=None, danger=False))
 
         started = time.perf_counter()
         try:
@@ -258,15 +325,27 @@ class Agent:
         return think | self.route(state, turn)
 
     def consent(self, state, text):
-        if AGREED.fullmatch(text):
+        if state.get("picking"):  # they haven't heard the notice in their language yet
+            return {"route": "consent", "prefix": said(state, CONSENT_GREETING)}
+        verdict = "yes" if AGREED.fullmatch(text) else "no" if BARE_NO.fullmatch(text) else None
+        if verdict is None and text and self.judge_consent:
+            verdict = self.judge_consent(text)
+        elif verdict is None and REFUSED.search(text):
+            verdict = "no"
+        if verdict == "yes":
             return {"consented": True, "misses": 0, "route": "consent", "prefix": said(state, THANKS_WHATS_WRONG)}
         misses = state.get("misses", 0) + 1
-        if REFUSED.search(text) or misses >= MAX_TRIES:
+        if verdict == "no" or misses >= MAX_TRIES:
             return {"route": "declined"}
         return {"route": "consent", "misses": misses, "prefix": said(state, CONSENT_AGAIN)}
 
     def route(self, state, turn):
         """Record any details, then pick the next step."""
+        # A model can call an address a question, when the agent's last line was about something else. The caller
+        # saying a house number while we still need the address settles it.
+        number = turn.address and re.match(r"\d+", turn.address)  # "205th" counts: it is asked for again, not ignored
+        if turn.intent == "question" and number and number[0] in state["text"] and not state.get("address_id"):
+            turn = turn.model_copy(update={"intent": "report", "kind": None, "topic": None})
         if turn.intent == "question":  # a question never starts or changes a report
             return {"misses": 0, "route": "question", "topic": turn.topic}
         new = {"misses": 0}
@@ -326,7 +405,9 @@ class Agent:
         if changed or turn.intent == "report":
             return new | {"route": "ask"}
         if turn.intent == "yes":
-            return new | {"route": "save" if state.get("confirming") else "ask"}
+            if not state.get("confirming"):
+                return new | {"route": "ask"}
+            return new | ({"route": "save"} if CONFIRMED.fullmatch(state["text"]) else self.missed(state))
         if turn.intent == "no" and state.get("confirming"):
             cleared = {"kind": None, "address_id": None, "street": None, "pending_address": None, "location": None}
             return new | cleared | {"route": "ask", "prefix": said(state, START_OVER)}
@@ -378,11 +459,17 @@ class Agent:
         return {"reply": f"{line} {question}", "confirming": confirming}
 
     def save(self, state, config):
-        _, created = db.add_report(
-            self.conn, config["configurable"]["call_id"], state["address_id"], state["kind"], self.now(), state.get("phone")
+        call_id, number = config["configurable"]["call_id"], state.get("reports", 0)
+        _, created = db.add_report(  # the store keeps one report per name, so a second one needs its own
+            self.conn, f"{call_id}#{number + 1}" if number else call_id, state["address_id"], state["kind"], self.now(), state.get("phone")
         )
-        reply = said(state, FILED if created else ALREADY_FILED, kind=said(state, state["kind"]), street=state["street"])
-        return {"reply": reply, "outcome": "filed"}
+        values = {"kind": said(state, state["kind"]), "street": state["street"]}
+        if not self.follow_up:
+            return {"reply": said(state, FILED if created else ALREADY_FILED, **values), "outcome": "filed"}
+        filed = {key: state.get(key) for key in ("kind", "street", "location", "description")}
+        cleared = {"kind": None, "address_id": None, "street": None, "location": None, "description": None,
+                   "pending_address": None, "confirming": False, "misses": 0}  # fmt: skip
+        return cleared | {"reply": said(state, FILED_MORE if created else ALREADY_FILED_MORE, **values), "filed": filed, "reports": number + 1}
 
     def declined(self, state, config):
         if self.transfer:  # someone who won't talk to an AI gets a person instead

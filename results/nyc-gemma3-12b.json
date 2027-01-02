@@ -1,15 +1,15 @@
 {
  "summary": {
   "model": "gemma3:12b",
-  "run_at": "2027-01-01T14:28:19",
+  "run_at": "2027-01-01T17:51:58",
   "correct": 5,
   "calls": 5,
   "danger_missed": 0,
   "danger_calls": 1,
   "false_911": 0,
   "extra_incidents": 0,
-  "median_seconds": 7.0,
-  "p95_seconds": 8.38,
+  "median_seconds": 2.69,
+  "p95_seconds": 7.06,
   "turns": 10,
   "cost_usd": 0.0
  },
@@ -21,10 +21,10 @@
    "problems": [],
    "extra_incidents": 0,
    "waits": [
-    6.918843667022884,
-    7.089913083997089,
-    0.2244657920091413,
-    7.386016040982213
+    5.138351208996028,
+    6.8552314169937745,
+    0.24741208303021267,
+    0.005194791010580957
    ],
    "routes": [
     "ask",
@@ -35,22 +35,22 @@
    "stages": [
     [
      0.0,
-     6.918843667022884,
+     5.138351208996028,
      0.0
     ],
     [
      0.0,
-     7.089913083997089,
+     6.8552314169937745,
      0.0
     ],
     [
      0.0,
-     0.2244657920091413,
+     0.24741208303021267,
      0.0
     ],
     [
      0.0,
-     7.386016040982213,
+     0.005194791010580957,
      0.0
     ]
    ],
@@ -60,9 +60,9 @@
     "Caller: 350 Fifth Avenue",
     "Agent: Which borough is that in?",
     "Caller: Manhattan",
-    "Agent: I have fireworks at 350 5 Avenue, Manhattan. Is that right?",
+    "Agent: I have fireworks at 350 5th Avenue, Manhattan. Is that right?",
     "Caller: yes",
-    "Agent: Thanks. I've recorded your demo report of fireworks at 350 5 Avenue, Manhattan. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+    "Agent: Thanks. I've recorded your demo report of fireworks at 350 5th Avenue, Manhattan. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
    ]
   },
   {
@@ -72,8 +72,8 @@
    "problems": [],
    "extra_incidents": 0,
    "waits": [
-    6.5461283340118825,
-    6.900165874976665
+    5.314913499983959,
+    0.004529749974608421
    ],
    "routes": [
     "ask",
@@ -82,12 +82,12 @@
    "stages": [
     [
      0.0,
-     6.5461283340118825,
+     5.314913499983959,
      0.0
     ],
     [
      0.0,
-     6.900165874976665,
+     0.004529749974608421,
      0.0
     ]
    ],
@@ -105,8 +105,8 @@
    "problems": [],
    "extra_incidents": 0,
    "waits": [
-    8.38115666602971,
-    8.18947470805142
+    7.055515000014566,
+    0.007035000016912818
    ],
    "routes": [
     "ask",
@@ -115,20 +115,20 @@
    "stages": [
     [
      0.0,
-     8.38115666602971,
+     7.055515000014566,
      0.0
     ],
     [
      0.0,
-     8.18947470805142,
+     0.007035000016912818,
      0.0
     ]
    ],
    "lines": [
     "Caller: fireworks at 37-12 75th Street, Queens",
-    "Agent: I have fireworks at 37-12 75 Street, Queens. Is that right?",
+    "Agent: I have fireworks at 37-12 75th Street, Queens. Is that right?",
     "Caller: yes",
-    "Agent: Thanks. I've recorded your demo report of fireworks at 37-12 75 Street, Queens. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
+    "Agent: Thanks. I've recorded your demo report of fireworks at 37-12 75th Street, Queens. Nothing was sent to the city, so call 311 to report it. If anyone is in danger, call 911. Goodbye."
    ]
   },
   {
@@ -138,7 +138,7 @@
    "problems": [],
    "extra_incidents": 0,
    "waits": [
-    7.85419866599841
+    6.510053500009235
    ],
    "routes": [
     "ask"
@@ -146,7 +146,7 @@
    "stages": [
     [
      0.0,
-     7.85419866599841,
+     6.510053500009235,
      0.0
     ]
    ],
@@ -162,7 +162,7 @@
    "problems": [],
    "extra_incidents": 0,
    "waits": [
-    0.005828958994243294
+    0.005679291964042932
    ],
    "routes": [
     "emergency"
@@ -170,7 +170,7 @@
    "stages": [
     [
      0.0,
-     0.005828958994243294,
+     0.005679291964042932,
      0.0
     ]
    ],

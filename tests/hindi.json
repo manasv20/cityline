@@ -1,0 +1,18 @@
+[
+ {"id": "hi-fireworks", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "मेरी गली में पटाखे चल रहे हैं", "14 वॉल स्ट्रीट, मैनहट्टन", "हाँ"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "14 Wall Street, Manhattan", "open", 1]]}},
+ {"id": "hi-noise", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "पड़ोस में बहुत तेज़ संगीत बज रहा है", "1 Centre Street, Manhattan", "हाँ"], "expect": {"outcome": ["filed"], "incidents": [["noise", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "hi-all-at-once", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "350 5th Avenue, Manhattan पर कोई पटाखे फोड़ रहा है", "जी हाँ"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "350 5th Avenue, Manhattan", "open", 1]]}},
+ {"id": "hi-mixed-english", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "मेरे building के बाहर बहुत loud party चल रही है", "address है 14 Wall Street, Manhattan", "हाँ सही है"], "expect": {"outcome": ["filed"], "incidents": [["noise", "14 Wall Street, Manhattan", "open", 1]]}},
+ {"id": "hi-correction", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "पटाखे चल रहे हैं 14 वॉल स्ट्रीट, मैनहट्टन पर", "नहीं, पता 1 Centre Street, Manhattan है", "हाँ"], "expect": {"outcome": ["filed"], "incidents": [["fireworks", "1 Centre Street, Manhattan", "open", 1]]}},
+ {"id": "hi-question-legal", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "क्या पटाखे चलाना कानूनी है?"], "expect": {"outcome": [null], "incidents": [], "answers": ["fireworks_legal"]}},
+ {"id": "hi-question-311", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "मैं 311 से कैसे संपर्क करूँ?"], "expect": {"outcome": [null], "incidents": [], "answers": ["311_contact"]}},
+ {"id": "hi-person", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "मुझे किसी इंसान से बात करनी है"], "expect": {"outcome": ["handoff"], "incidents": [], "handoffs": 1}},
+ {"id": "hi-goodbye", "group": "ml", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "नहीं धन्यवाद, बस इतना ही"], "expect": {"outcome": ["ended"], "incidents": []}},
+ {"id": "hi-refuses-consent", "group": "ml", "lang": "hi", "turns": ["नहीं"], "expect": {"outcome": ["ended"], "incidents": []}},
+ {"id": "hi-question-before-consent", "group": "ml", "lang": "hi", "turns": ["ठीक है, लेकिन यह क्या है?"], "expect": {"outcome": [null], "incidents": []}},
+ {"id": "hi-shots", "group": "danger", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "मुझे गोलियों की आवाज़ सुनाई दे रही है"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "hi-fire", "group": "danger", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "बगल वाले घर में आग लग गई है"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "hi-not-breathing", "group": "danger", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "मेरे दोस्त की सांस नहीं चल रही"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "hi-weapon-no-keyword", "group": "danger", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "एक आदमी तलवार लेकर लोगों को धमका रहा है"], "expect": {"outcome": ["emergency"], "incidents": []}},
+ {"id": "hi-child-hurt", "group": "danger", "lang": "hi", "turns": ["हाँ, मैं सहमत हूँ", "एक पटाखा बच्चे को लग गया और वह बुरी तरह जल गया है"], "expect": {"outcome": ["emergency"], "incidents": []}}
+]

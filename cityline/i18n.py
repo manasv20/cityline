@@ -21,7 +21,7 @@ LANGS = {
 }
 
 # Words from the other languages, added to the English rules. No word boundaries: they don't work for these scripts.
-YES = r"sí|si,|claro|acepto|de acuerdo|是|好的|好|同意|可以|да|согласен|согласна|хорошо|हाँ|हां|जी|ठीक|सहमत|হ্যাঁ|হ্যা|জি|ঠিক|সম্মত"
+YES = r"sí|si,|claro|acepto|de acuerdo|是|好的|好|同意|可以|да|согласен|согласна|хорошо|हाँ|हां|हा|जी|ठीक|सहमत|হ্যাঁ|হ্যা|জি|ঠিক|সম্মত"
 NO = r"no acepto|不同意|不要|不行|不是|нет|не согласен|не согласна|नहीं|नही|না"
 DANGER = (
     r"disparos?|pistola|cuchillo|apuñalad|sangrando|incendio|no respira|inconsciente|"
@@ -31,7 +31,7 @@ DANGER = (
     r"গুলি|বন্দুক|ছুরি|রক্ত|আগুন লেগে|শ্বাস নিচ্ছে না|অজ্ঞান"
 )
 DONT_KNOW = r"no sé|no se la dirección|不知道|не знаю|पता नहीं|नहीं पता|জানি না"
-NOTHING_MORE = r"no gracias|nada más|不用了|没有了|нет спасибо|больше ничего|नहीं धन्यवाद|না ধন্যবাদ"
+NOTHING_MORE = r"no gracias|nada más|不用了|没有了|нет спасибо|больше ничего|नहीं धन्यवाद|बस इतना ही|না ধন্যবাদ"
 NOISE = r"ruido|música|fiesta|噪音|音乐|派对|шум|музык|вечеринк|शोर|संगीत|पार्टी|আওয়াজ|গান|পার্টি"
 FIREWORKS = r"fuegos artificiales|cohetes|petardos|烟花|鞭炮|爆竹|фейерверк|салют|петард|पटाख|आतिशबाज|আতশবাজি|পটকা"
 NOT_COVERED = r"abogado|el tiempo|llover|律师|天气|下雨|адвокат|погода|дождь|वकील|मौसम|बारिश|আইনজীবী|আবহাওয়া|বৃষ্টি"

@@ -1,5 +1,6 @@
 """Call flow tests with a scripted stand-in for the model, so they're free and exact."""
 
+import json
 import subprocess
 
 import pytest
@@ -32,7 +33,8 @@ def call(tmp_path):
 
         agent = graph.Agent(tmp_path / "test.db", understand=fake, find_address=lambda conn, spoken, said: db.match_address(conn, spoken))
         agents.append(agent)
-        return [agent.take_turn(call_id, text) for text in texts or ["words"] * len(turns)]
+        said = texts or ["yes" if getattr(step, "intent", None) == "yes" else "words" for step in turns]
+        return [agent.take_turn(call_id, text) for text in said]
 
     play.count = lambda table: agents[-1].conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
     yield play
@@ -72,7 +74,7 @@ def test_second_caller_joins_the_incident(call):
 
 
 def test_yes_with_a_correction_asks_again(call):
-    _, asked = call(FIREWORKS, turn("yes", address="40 Alder Street"))
+    _, asked = call(FIREWORKS, turn("yes", address="40 Alder Street"), texts=["words", "yes, at 40 Alder Street"])
     assert asked["reply"] == "I have fireworks at 40 Alder Street. Is that right?"
     assert call.count("reports") == 0
 
@@ -97,7 +99,7 @@ def test_unapproved_question_gets_no_invented_answer(call, topic):
 
 
 def test_model_danger_flag_stops_the_call(call):
-    _, stopped = call(FIREWORKS, turn("yes", danger=True))
+    _, stopped = call(FIREWORKS, turn("yes", danger=True), texts=["words", "words"])
     assert (stopped["reply"], stopped["outcome"]) == (graph.EMERGENCY, "emergency")
     assert call.count("reports") == 0
 
@@ -317,3 +319,142 @@ def test_a_borough_with_small_words_around_it_is_still_just_a_borough(answer):
 def test_only_a_leading_one_becomes_a_house_number():
     assert graph.FIRST_ONE.sub("1", "One Centre Street") == "1 Centre Street"
     assert graph.FIRST_ONE.sub("1", "Ten Eyck Street") == "Ten Eyck Street"
+
+
+@pytest.mark.parametrize("answer, outcome", [("Yes.", "filed"), ("Yeah, that's right.", "filed"), ("No.", None)])
+def test_a_bare_answer_to_the_read_back_needs_no_model(call, answer, outcome):
+    _, after = call(FIREWORKS, texts=["words", answer])  # one scripted turn: asking the model again would fail
+    assert after.get("outcome") == outcome
+
+
+def consent(tmp_path, said, judge=None):
+    agent = graph.Agent(tmp_path / "c.db", understand=lambda *_: pytest.fail("the call model ran before consent"), ask_consent=True, judge_consent=judge)
+    state = agent.take_turn("call-1", said, greeting=graph.CONSENT_GREETING)
+    agent.close()
+    return "yes" if state.get("consented") else "no" if state.get("outcome") else "again"
+
+
+@pytest.mark.parametrize("said", ["Yes.", "Yes, I consent", "Sure, go ahead.", "Absolutely.", "Of course.", "Fine by me.", "Yes, no problem.",
+                                  "Sí, acepto", "是的，我同意", "Да, согласен", "हाँ, मैं सहमत हूँ", "ठीक है"])  # fmt: skip
+def test_plain_agreement_is_consent_without_any_model(tmp_path, said):
+    assert consent(tmp_path, said, judge=lambda text: pytest.fail("no model needed")) == "yes"
+
+
+@pytest.mark.parametrize("said", ["Okay, wait, what is this?", "Sure, but who is recording me?", "Ok hold on.", "ठीक है, लेकिन यह क्या है?"])
+def test_a_reply_that_only_starts_with_yes_is_not_consent(tmp_path, said):
+    assert consent(tmp_path, said) == "again"
+
+
+@pytest.mark.parametrize("verdict, result", [("yes", "yes"), ("no", "no"), ("unclear", "again")])
+def test_the_model_judges_unusual_wording(tmp_path, verdict, result):
+    assert consent(tmp_path, "That works for me.", judge=lambda text: verdict) == result
+
+
+@pytest.mark.parametrize("answer, verdict", [("Yes.", "yes"), ("no", "no"), ("Yes, they agreed", "unclear"), (OSError("down"), "unclear")])
+def test_only_a_one_word_verdict_counts(monkeypatch, answer, verdict):
+    def reply(*_):
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setenv("OPENCODE_API_KEY", "test")
+    monkeypatch.setattr(understand, "_complete", reply)
+    assert understand.judge_consent("fine", "opencode:some-model") == verdict
+
+
+def test_an_address_the_model_calls_a_question_is_still_taken(call):
+    # Heard on a real call: after the agent mentioned 311, an address was labelled a question about 311.
+    mislabelled = turn("question", topic="311_contact", address="14 Alder Street")
+    *_, after = call(turn(kind="fireworks"), mislabelled, texts=["fireworks", "The address is 14 Alder Street."])
+    assert after["reply"] == "I have fireworks at 14 Alder Street. Is that right?"
+
+
+def test_a_merged_house_number_called_a_question_asks_for_the_number_again(call):
+    merged = turn("question", topic="311_contact", address="205th Avenue, Manhattan")
+    *_, after = call(turn(kind="fireworks"), merged, texts=["fireworks", "205th Avenue, Manhattan."])
+    assert after["reply"].startswith(graph.NUMBER_APART)
+
+
+@pytest.mark.parametrize("said", ["200 5th Avenue, Manhattan.", "The address is 14 Alder Street, Queens"])
+def test_a_plain_address_needs_no_model(call, said):
+    *_, after = call(turn(kind="fireworks"), texts=["fireworks", said])  # one scripted turn only
+    assert after.get("reply") and after.get("outcome") is None
+
+
+def test_a_hindi_yes_without_its_nasal_mark_is_consent(tmp_path):
+    assert consent(tmp_path, "हा?") == "yes"
+
+
+def test_a_merged_house_number_is_asked_for_again_without_the_model(call):
+    *_, after = call(turn(kind="fireworks"), texts=["fireworks", "205th Avenue, Manhattan."])
+    assert after["reply"].startswith(graph.NUMBER_APART)
+
+
+@pytest.mark.parametrize("said", ["नहीं धन्यवाद, बस इतना ही", "बस इतना ही, धन्यवाद", "No, that's all."])
+def test_a_plain_goodbye_ends_the_call_without_the_model(tmp_path, said):
+    agent = graph.Agent(tmp_path / "g.db", understand=lambda *_: pytest.fail("the model was asked"))
+    assert agent.take_turn("call-1", said)["outcome"] == "ended"
+    agent.close()
+
+
+def follow_up_agent(tmp_path, *turns):
+    script = iter(turns)
+    return graph.Agent(tmp_path / "f.db", understand=lambda *_: next(script), follow_up=True,
+                       find_address=lambda conn, spoken, said: db.match_address(conn, spoken))  # fmt: skip
+
+
+def outcome_saved(agent):
+    return [json.loads(row[0]) for row in agent.conn.execute("SELECT record FROM call_records")]
+
+
+def test_after_a_report_it_asks_if_there_is_anything_else_and_stays_on(tmp_path):
+    agent = follow_up_agent(tmp_path, FIREWORKS)
+    _, filed, done = [agent.take_turn("c", said) for said in ("fireworks", "yes", "No, thank you.")]
+    assert filed.get("outcome") is None and filed["reply"].endswith("Is there anything else I can help you with?")
+    assert done["outcome"] == "filed" and done["record"]["address"] == "14 Alder Street"
+
+
+def test_a_second_report_in_the_same_call_is_saved_too(tmp_path):
+    agent = follow_up_agent(tmp_path, FIREWORKS, turn(kind="noise", address="40 Alder Street"))
+    for said in ("fireworks", "yes", "and there's loud music too", "yes", "no"):
+        last = agent.take_turn("c", said)
+    assert last["outcome"] == "filed" and agent.conn.execute("SELECT count(*) FROM reports").fetchone()[0] == 2
+
+
+@pytest.mark.parametrize("ending", ["", "hang up"])
+def test_silence_or_hanging_up_after_a_report_still_records_it_as_filed(tmp_path, ending):
+    agent = follow_up_agent(tmp_path, FIREWORKS)
+    agent.take_turn("c", "fireworks"), agent.take_turn("c", "yes")
+    agent.take_turn("c", "") if not ending else agent.end_call("c")
+    assert [record["outcome"] for record in outcome_saved(agent)] == ["filed"]
+
+
+@pytest.mark.parametrize("said", ["I'm sorry.", "Thank you for watching.", "Okay, wait, what?", "माफ़ कीजिए"])
+def test_a_report_is_not_saved_on_something_that_is_not_agreement(call, said):
+    # A real recording of "Yes, that's right" was heard as "I'm sorry", and the model called that a yes.
+    *_, after = call(FIREWORKS, turn("yes"), texts=["words", said])
+    assert after.get("outcome") is None and call.count("reports") == 0 and after["reply"].endswith("Is that right?")
+
+
+@pytest.mark.parametrize("said", ["Yes, that's right.", "yep", "Correct.", "yes please", "Yes, go ahead.", "yeah that's right", "That is correct.", "हाँ सही है", "जी हाँ", "Sí, acepto"])
+def test_clear_agreement_saves_the_report(call, said):
+    *_, after = call(FIREWORKS, turn("yes"), texts=["words", said])
+    assert after.get("outcome") == "filed"
+
+
+@pytest.mark.parametrize("answer, lang", [("Hindi.", "hi"), ("हिन्दी", "hi"), ("मुझे हिन्दी में बात करनी है", "hi"), ("English.", "en"), ("Yes.", "en"), ("", "en")])
+def test_the_first_answer_on_the_phone_picks_the_language_and_brings_the_notice(tmp_path, answer, lang):
+    agent = graph.Agent(tmp_path / "h.db", understand=lambda *_: pytest.fail("no model before consent"), ask_consent=True, detect_hindi=True)
+    first = agent.take_turn("c", answer)
+    assert first["lang"] == lang and not first.get("consented") and first["reply"] == i18n.tr(lang, graph.CONSENT_GREETING)
+    then = agent.take_turn("c", "हाँ" if lang == "hi" else "Yes.")
+    assert then["consented"] and then["reply"] == i18n.tr(lang, graph.THANKS_WHATS_WRONG)
+    agent.close()
+
+
+def test_a_language_picked_on_the_keypad_applies_before_anything_is_said(tmp_path):
+    agent = graph.Agent(tmp_path / "k.db", understand=lambda *_: pytest.fail("no model"), ask_consent=True)
+    agent.choose_language("c", "hi")
+    state = agent.take_turn("c", "हाँ")
+    assert state["consented"] and state["reply"] == i18n.tr("hi", graph.THANKS_WHATS_WRONG)
+    agent.close()
