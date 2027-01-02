@@ -74,6 +74,7 @@ In **System Settings → Accessibility → Spoken Content → System Voice → M
 | "Model" or "system" error on the first reply | `ollama serve` is running and `ollama list` shows `gemma3:12b` |
 | No microphone | Allow it in the browser; you can still type |
 | Port already in use | Another LiveKit server or web page is running; stop it |
+| The agent stops with `address already in use` on port 8081 | Another agent is already running on this Mac; stop it |
 
 ## Check the code
 
